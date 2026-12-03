@@ -6,7 +6,253 @@
     ],
     "fees": [
       "$5"
+    ]
+  },
+  {
+    "policy_text": "Spring 2027 registration opens on February 22, 2027 in Register.UW. The last day to add a class without an entry code is April 4, 2027.",
+    "deadlines": [
+      "February 22, 2027",
+      "April 4, 2027"
     ],
-    "note": "Sample case with a made-up policy: change it or replace it with your own."
+    "fees": []
+  },
+  {
+    "policy_text": "The Autumn 2026 tuition due date is October 16, 2026. Pay in MyUW. A Late Payment Fee of $50 is added on October 19, 2026.",
+    "deadlines": [
+      "October 16, 2026",
+      "October 19, 2026"
+    ],
+    "fees": [
+      "$50"
+    ]
+  },
+  {
+    "policy_text": "A replacement Husky Card costs $25. Bring a photo ID to the Husky Card Office.",
+    "deadlines": [],
+    "fees": [
+      "$25"
+    ],
+    "note": "Fee only, no date."
+  },
+  {
+    "policy_text": "To graduate in Spring 2027, submit your graduation application by February 15, 2027. There is a $15 graduation application fee.",
+    "deadlines": [
+      "February 15, 2027"
+    ],
+    "fees": [
+      "$15"
+    ]
+  },
+  {
+    "policy_text": "Undergraduates can drop a class without a W grade on the transcript from March 30, 2027 to April 11, 2027.",
+    "deadlines": [
+      "March 30, 2027",
+      "April 11, 2027"
+    ],
+    "fees": [],
+    "note": "Hard: a date range must be split into two dates."
+  },
+  {
+    "policy_text": "The international student fee is $350 each quarter. It is billed to your tuition account with your other charges.",
+    "deadlines": [],
+    "fees": [
+      "$350"
+    ]
+  },
+  {
+    "policy_text": "F-1 students must report a change of address in MyISSS within 10 days of moving. You do not need to pay a fee.",
+    "deadlines": [],
+    "fees": [],
+    "note": "Hard: no date and no dollar amount; '10 days' is not a date."
+  },
+  {
+    "policy_text": "The 2027-2028 FAFSA opens on October 1, 2026. Priority filing for UW aid ends February 1, 2027.",
+    "deadlines": [
+      "October 1, 2026",
+      "February 1, 2027"
+    ],
+    "fees": [],
+    "note": "Hard: '2027-2028' is a school year, not a date."
+  },
+  {
+    "policy_text": "Students in Summer 2027 can get aid only if they submit the Summer Aid Application. Ask your adviser if you need help.",
+    "deadlines": [],
+    "fees": [],
+    "note": "Hard: 'Summer 2027' is a quarter, not a date; nothing to list."
+  },
+  {
+    "policy_text": "The Washington Promise grant pays up to $8,500 a year for eligible students. Apply by filing the FAFSA or WASFA by January 15, 2027.",
+    "deadlines": [
+      "January 15, 2027"
+    ],
+    "fees": [
+      "$8,500"
+    ],
+    "note": "Hard: amount with a comma must be copied exactly."
+  },
+  {
+    "policy_text": "A parking permit for the 2026-27 academic year costs $1,236.00. Permits go on sale on Sept. 8, 2026.",
+    "deadlines": [
+      "Sept. 8, 2026"
+    ],
+    "fees": [
+      "$1,236.00"
+    ],
+    "note": "Hard: keep the abbreviation 'Sept.' and the '.00'."
+  },
+  {
+    "policy_text": "The Emergency Aid program can give up to $1,500 to students in a crisis. There is no deadline; apply at any time.",
+    "deadlines": [],
+    "fees": [
+      "$1,500"
+    ]
+  },
+  {
+    "policy_text": "Short-term loans of up to $750 are available. A $10 processing fee is taken from each loan. Loans must be repaid by the last day of the quarter.",
+    "deadlines": [],
+    "fees": [
+      "$750",
+      "$10"
+    ],
+    "note": "Hard: 'the last day of the quarter' is not a calendar date."
+  },
+  {
+    "policy_text": "Residence hall rooms for Autumn 2026 open for move-in on September 20, 2026. Early arrival on September 17, 2026 costs $45 a night.",
+    "deadlines": [
+      "September 20, 2026",
+      "September 17, 2026"
+    ],
+    "fees": [
+      "$45"
+    ]
+  },
+  {
+    "policy_text": "If you lose your room key, a new key and lock change costs $95. Report the lost key at your community desk.",
+    "deadlines": [],
+    "fees": [
+      "$95"
+    ]
+  },
+  {
+    "policy_text": "Apply for a single room for Winter 2027 by November 30, 2026. A single room costs $2,180 more each quarter than a double room.",
+    "deadlines": [
+      "November 30, 2026"
+    ],
+    "fees": [
+      "$2,180"
+    ]
+  },
+  {
+    "policy_text": "Students who leave the residence halls after December 1, 2026 pay a $500 contract release fee. Students who leave before that date pay $250.",
+    "deadlines": [
+      "December 1, 2026"
+    ],
+    "fees": [
+      "$500",
+      "$250"
+    ],
+    "note": "Hard: two fees, and 'before that date' does not repeat the date."
+  },
+  {
+    "policy_text": "Your housing account must be paid by the 5th of each month. A $25 late charge is added on the 6th.",
+    "deadlines": [],
+    "fees": [
+      "$25"
+    ],
+    "note": "Hard: '5th of each month' is not a calendar date in Month D form."
+  },
+  {
+    "policy_text": "UW-IT gives each student 50 GB of storage in Google Drive at no cost. There is no fee for UW email.",
+    "deadlines": [],
+    "fees": [],
+    "note": "Hard: no dollar sign in the policy; '50 GB' is not a fee."
+  },
+  {
+    "policy_text": "Students can buy Microsoft Office for $0 through UW-IT Connect. The free license ends on your graduation day.",
+    "deadlines": [],
+    "fees": [
+      "$0"
+    ],
+    "note": "Hard: $0 is still a dollar amount."
+  },
+  {
+    "policy_text": "Printing in campus computer labs costs $0.10 a page for black and white and $0.50 a page for color.",
+    "deadlines": [],
+    "fees": [
+      "$0.10",
+      "$0.50"
+    ],
+    "note": "Hard: amounts with cents must keep the cents."
+  },
+  {
+    "policy_text": "UW-IT will turn off old NetID passwords on March 1, 2027. Change your password at Identity.UW before then.",
+    "deadlines": [
+      "March 1, 2027"
+    ],
+    "fees": []
+  },
+  {
+    "policy_text": "Lost a Duo hardware token? A new token costs $20. Tokens ordered after May 31, 2027 ship in June.",
+    "deadlines": [
+      "May 31, 2027"
+    ],
+    "fees": [
+      "$20"
+    ],
+    "note": "Hard: 'June' alone is not a date."
+  },
+  {
+    "policy_text": "An official enrollment verification letter costs $10. Letters ordered before 3 p.m. are sent the same business day.",
+    "deadlines": [],
+    "fees": [
+      "$10"
+    ],
+    "note": "Hard: '3 p.m.' is a time, not a date."
+  },
+  {
+    "policy_text": "Students who withdraw from all classes between January 5, 2027 and January 15, 2027 pay $100. After January 15, 2027, they pay 50 percent of tuition.",
+    "deadlines": [
+      "January 5, 2027",
+      "January 15, 2027"
+    ],
+    "fees": [
+      "$100"
+    ],
+    "note": "Hard: the same date appears twice; '50 percent' is not a dollar amount."
+  },
+  {
+    "policy_text": "The application fee for a Winter 2027 readmission is $50. Submit the application by November 1, 2026, or by December 1, 2026 with a $25 late fee.",
+    "deadlines": [
+      "November 1, 2026",
+      "December 1, 2026"
+    ],
+    "fees": [
+      "$50",
+      "$25"
+    ]
+  },
+  {
+    "policy_text": "The final exam week for Autumn 2026 is December 7 to December 11. Grades are posted on December 15.",
+    "deadlines": [
+      "December 7",
+      "December 11",
+      "December 15"
+    ],
+    "fees": [],
+    "note": "Hard: dates without a year must be copied without adding a year."
+  },
+  {
+    "policy_text": "To get a travel signature, request it in MyISSS at least 10 business days before you travel. The service is free. Your I-20 must be signed within one year of your return.",
+    "deadlines": [],
+    "fees": [],
+    "note": "Hard: travel time words but no calendar date and no fee."
+  },
+  {
+    "policy_text": "OPT applications cost $470. You can file up to 90 days before your program end date and no later than 60 days after it. Apply online at USCIS.",
+    "deadlines": [],
+    "fees": [
+      "$470"
+    ],
+    "note": "Hard: '90 days' and '60 days' are not dates."
   }
 ]
