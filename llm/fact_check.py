@@ -30,13 +30,48 @@ else:
 
 STATUSES = ["supported", "unsupported"]
 
-instruction = """TODO: say who the LLM is and what it must do."""
+# Numbers written as words, and month names. If one is in the answer but not in the policy, it is made up.
+NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve", "once", "twice", "first", "second", "third",
+                "january", "february", "march", "april", "june", "july", "august",
+                "september", "october", "november", "december"]
 
-context = """TODO: the labels, rules and facts the LLM needs."""
+# Small common words. They are skipped when we count which words of a sentence are in the policy.
+COMMON_WORDS = ["a", "an", "the", "is", "are", "be", "to", "of", "for", "and", "or", "in", "on", "at",
+                "by", "your", "you", "it", "its", "can", "must", "this", "that", "with", "from", "each",
+                "any", "if", "who", "not", "no", "do", "does"]
 
-examples = """TODO: a few examples of input and the exact output you want."""
+instruction = """You are a careful fact checker for the University of Washington help desk.
+You get a policy and one sentence from a draft answer. Decide if the policy supports the sentence."""
 
-output_format = """TODO: the exact JSON the LLM must return."""
+context = """Use only the policy. Do not use anything else you know about UW.
+A sentence is "supported" if the policy states the same fact, even in different words.
+A sentence is "unsupported" if any part of it is not in the policy, or if it disagrees with the policy.
+Look closely at every number, date, dollar amount, time limit and place. If one of them is different
+from the policy, or the policy does not give it, the sentence is "unsupported".
+A sentence that adds a promise, a rule, a fee, a refund or a step that the policy never mentions is "unsupported".
+A sentence that says something is allowed when the policy says it is not allowed is "unsupported".
+A sentence that gives only part of a policy sentence is still "supported" if that part is true.
+For example, if the policy says "bring your Husky Card or a passport", the sentence "bring your Husky Card" is supported."""
+
+examples = """Policy: The gym is open from 6 a.m. to 10 p.m. A day pass costs $8. Lockers must be emptied every night.
+Sentence: You can use the gym from 6 a.m. until 10 p.m.
+Output: {"status": "supported"}
+
+Policy: The gym is open from 6 a.m. to 10 p.m. A day pass costs $8. Lockers must be emptied every night.
+Sentence: A day pass costs $10.
+Output: {"status": "unsupported"}
+
+Policy: The gym is open from 6 a.m. to 10 p.m. A day pass costs $8. Lockers must be emptied every night.
+Sentence: You can leave your things in a locker over the weekend.
+Output: {"status": "unsupported"}
+
+Policy: The gym is open from 6 a.m. to 10 p.m. A day pass costs $8. Lockers must be emptied every night.
+Sentence: Students get a free day pass on their birthday.
+Output: {"status": "unsupported"}"""
+
+output_format = """Return only JSON with one key, status. The value must be "supported" or "unsupported".
+Example: {"status": "supported"}"""
 
 
 def build_prompt(sentence, policy_text):
@@ -50,18 +85,87 @@ Output:</query>"""
     return prompt
 
 
+def clean(text):
+    # Make text easy to compare: small letters, no period at the end, no extra spaces.
+    text = text.lower().strip()
+    if text.endswith("."):
+        text = text[:-1]
+    return " ".join(text.split())
+
+
+def find_numbers(text):
+    # Make a list of every word in text that is a number or a month, such as "$13", "2027", "two" or "march".
+    numbers = []
+    for word in text.split():
+        word = word.strip(".,;:!?()")
+        has_digit = False
+        for letter in word:
+            if letter.isdigit():
+                has_digit = True
+        if has_digit or word.lower() in NUMBER_WORDS:
+            numbers.append(word.lower())
+    return numbers
+
+
+def missing_share(sentence, policy_text):
+    # Returns the share (0 to 1) of the sentence's important words that are not in the policy.
+    policy_words = []
+    for word in policy_text.lower().split():
+        policy_words.append(word.strip(".,;:!?()"))
+    important = 0
+    missing = 0
+    for word in sentence.lower().split():
+        word = word.strip(".,;:!?()")
+        if word == "" or word in COMMON_WORDS:
+            continue
+        important += 1
+        if word not in policy_words:
+            missing += 1
+    if important == 0:
+        return 0
+    return missing / important
+
+
+def check_sentence(sentence, policy_text):
+    # 1. A sentence copied word for word from the policy is supported. No LLM needed.
+    if clean(sentence) in clean(policy_text):
+        return "supported"
+
+    # 2. A number, date or dollar amount that is not in the policy at all is made up. No LLM needed.
+    policy_numbers = find_numbers(policy_text)
+    for number in find_numbers(sentence):
+        if number not in policy_numbers:
+            return "unsupported"
+
+    # 3. If more than half of the important words are not in the policy, the sentence talks
+    #    about something the policy never says. No LLM needed.
+    if missing_share(sentence, policy_text) > 0.5:
+        return "unsupported"
+
+    # 4. Otherwise ask the LLM. Try up to 3 times.
+    prompt = build_prompt(sentence, policy_text)
+    tries = 0
+    while tries < 3:
+        output = ollama.generate(model="llama3.2", prompt=prompt, format="json",
+                                 options={"num_predict": 500, "temperature": 0})
+        answer = read_json(output.response)
+        status = str(answer.get("status", "")).lower().strip()
+        if status in STATUSES:
+            return status
+        tries += 1
+    raise ValueError("The LLM did not give supported or unsupported after 3 tries.")
+
+
 def check_answer(answer, policy_text):
-    # TODO: write this function. The docstring at the top of this file is the contract.
-    # 1. Split the answer with split_sentences.
-    # 2. For each sentence: a sentence copied word for word from the policy is supported (no LLM call).
-    #    Otherwise build_prompt(sentence, policy_text), call
-    #    ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500}),
-    #    and read the answer with read_json. Ask for one key, status, with a word from STATUSES.
-    #    Ask again (up to 3 tries) if it is not in STATUSES, then raise ValueError.
-    # 3. The overall status is "supported" only if every sentence is supported, otherwise "needs_review".
-    # 4. Return {"status": ..., "checks": [...]}, one dict for each sentence.
-    # A helper function such as check_sentence(sentence, policy_text) keeps check_answer short.
-    raise NotImplementedError("check_answer is not written yet")
+    sentences = split_sentences(answer)
+    checks = []
+    overall = "supported"
+    for sentence in sentences:
+        status = check_sentence(sentence, policy_text)
+        checks.append({"claim": sentence, "status": status})
+        if status == "unsupported":
+            overall = "needs_review"
+    return {"status": overall, "checks": checks}
 
 
 if __name__ == "__main__":
