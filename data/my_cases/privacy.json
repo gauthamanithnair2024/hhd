@@ -1,13 +1,182 @@
 [
   {
-    "text": "I cannot log in to MyUW since yesterday. My name is Lee Park and my email is lee.park@example.com.",
-    "must_hide": [
-      "Lee Park",
-      "lee.park@example.com"
-    ],
-    "must_keep": [
-      "MyUW"
-    ],
-    "note": "Sample case: change it or replace it with your own."
+    "text": "I cannot log in to MyUW. My name is Lee Park and my email is lee.park@example.com.",
+    "must_hide": ["Lee Park", "lee.park@example.com"],
+    "must_keep": ["MyUW"],
+    "note": "Name and email next to a UW system."
+  },
+  {
+    "text": "I am Sam Lee, student number 2412345. How do I reset my UW NetID password?",
+    "must_hide": ["Sam Lee", "2412345"],
+    "must_keep": ["UW NetID"],
+    "note": "Name and seven-digit student number."
+  },
+  {
+    "text": "My name is Miguel. Please call me at +52 4422825448 about UW sports.",
+    "must_hide": ["Miguel", "+52 4422825448"],
+    "must_keep": ["UW sports"],
+    "note": "Partial name and international phone number."
+  },
+  {
+    "text": "I am Jorge Arturo de la Peña. My student number is 3416433 and email is javp@example.com. Can I borrow a book from Suzzallo Library?",
+    "must_hide": ["Jorge Arturo de la Peña", "3416433", "javp@example.com"],
+    "must_keep": ["Suzzallo Library"],
+    "note": "Multiword name with accents and three types of private details."
+  },
+  {
+    "text": "Could someone at UW Libraries help me find a journal?",
+    "must_hide": [],
+    "must_keep": ["someone", "UW Libraries"],
+    "note": "No personal details; someone is not a name."
+  },
+  {
+    "text": "I am Alex Rivera and my number is (206) 555-0134. Where is the HUB?",
+    "must_hide": ["Alex Rivera", "(206) 555-0134"],
+    "must_keep": ["HUB"],
+    "note": "Phone number with parentheses."
+  },
+  {
+    "text": "My email is TAYLOR.NGUYEN@EXAMPLE.ORG. Does Canvas show my grades?",
+    "must_hide": ["TAYLOR.NGUYEN@EXAMPLE.ORG"],
+    "must_keep": ["Canvas"],
+    "note": "Preserve the exact capitalization of an email."
+  },
+  {
+    "text": "I am Priya Shah, student number 7654321. Is there tutoring at the Odegaard Undergraduate Library?",
+    "must_hide": ["Priya Shah", "7654321"],
+    "must_keep": ["Odegaard Undergraduate Library"],
+    "note": "Keep the full library name."
+  },
+  {
+    "text": "My phone is 206-555-0179. Can I update my address in MyUW?",
+    "must_hide": ["206-555-0179"],
+    "must_keep": ["MyUW"],
+    "note": "Hyphenated phone number."
+  },
+  {
+    "text": "I am Jordan and my email is jordan+advising@example.com. Who handles registration?",
+    "must_hide": ["Jordan", "jordan+advising@example.com"],
+    "must_keep": ["registration"],
+    "note": "Single given name and plus-addressed email."
+  },
+  {
+    "text": "My student number is 1234567 and my phone number is 206.555.0112. Can UW IT help?",
+    "must_hide": ["1234567", "206.555.0112"],
+    "must_keep": ["UW IT"],
+    "note": "Student number and dotted phone number."
+  },
+  {
+    "text": "The owner of this laptop left it in the Allen Library. How can I return it?",
+    "must_hide": [],
+    "must_keep": ["owner", "Allen Library"],
+    "note": "Owner is a common noun, not a person's name."
+  },
+  {
+    "text": "I am María López and need help with UW Financial Aid. Reach me at maria.lopez@example.net.",
+    "must_hide": ["María López", "maria.lopez@example.net"],
+    "must_keep": ["UW Financial Aid"],
+    "note": "Accented name and UW office."
+  },
+  {
+    "text": "My classmate Chris O'Neil asked whether Husky Card works at the bookstore.",
+    "must_hide": ["Chris O'Neil"],
+    "must_keep": ["Husky Card"],
+    "note": "Name containing an apostrophe."
+  },
+  {
+    "text": "I am Anne-Marie Chen. Please email anne-marie.chen@example.edu about my Canvas assignment.",
+    "must_hide": ["Anne-Marie Chen", "anne-marie.chen@example.edu"],
+    "must_keep": ["Canvas"],
+    "note": "Hyphenated name and email."
+  },
+  {
+    "text": "My UW NetID is showing an error. Nobody else in my class has this problem.",
+    "must_hide": [],
+    "must_keep": ["UW NetID", "Nobody"],
+    "note": "Keep a UW system and an indefinite pronoun."
+  },
+  {
+    "text": "Please contact me at 4255550198. I have a question about UW Tacoma admissions.",
+    "must_hide": ["4255550198"],
+    "must_keep": ["UW Tacoma admissions"],
+    "note": "Phone number without separators."
+  },
+  {
+    "text": "I'm Mei Lin, and my student number 2345678 appears wrong in MyPlan.",
+    "must_hide": ["Mei Lin", "2345678"],
+    "must_keep": ["MyPlan"],
+    "note": "Name and student number with a UW system."
+  },
+  {
+    "text": "My name is David Kim. My contact details are david.kim@example.com and 206 555 0148. Can I visit Hall Health?",
+    "must_hide": ["David Kim", "david.kim@example.com", "206 555 0148"],
+    "must_keep": ["Hall Health"],
+    "note": "Three private details and a public UW name."
+  },
+  {
+    "text": "Can anyone tell me how to use the UW Libraries website?",
+    "must_hide": [],
+    "must_keep": ["anyone", "UW Libraries"],
+    "note": "Neither anyone nor a public website should be hidden."
+  },
+  {
+    "text": "My name is Aisha Patel, and I sent a message from AISHA.PATEL@example.com to the Registrar's Office.",
+    "must_hide": ["Aisha Patel", "AISHA.PATEL@example.com"],
+    "must_keep": ["Registrar's Office"],
+    "note": "Mixed-case email and office name with apostrophe."
+  },
+  {
+    "text": "I am Luis. My ID is 4567890. When does UW Bothell advising open?",
+    "must_hide": ["Luis", "4567890"],
+    "must_keep": ["UW Bothell advising"],
+    "note": "Seven-digit ID described as an ID."
+  },
+  {
+    "text": "I am Fatima Noor. My number is +1 (253) 555-0160. Where is the UW Tacoma Library?",
+    "must_hide": ["Fatima Noor", "+1 (253) 555-0160"],
+    "must_keep": ["UW Tacoma Library"],
+    "note": "Phone number with country code and parentheses."
+  },
+  {
+    "text": "We are looking for a room in Mary Gates Hall. Can someone help?",
+    "must_hide": [],
+    "must_keep": ["We", "Mary Gates Hall", "someone"],
+    "note": "A person's name inside a building name must remain."
+  },
+  {
+    "text": "I am Mary Chen. Is Mary Gates Hall open on weekends?",
+    "must_hide": ["Mary Chen"],
+    "must_keep": ["Mary Gates Hall"],
+    "note": "Distinguish a person's name from the same given name in a building."
+  },
+  {
+    "text": "I wrote to elena.ross@example.org twice. Does the UW Advising office reply by email?",
+    "must_hide": ["elena.ross@example.org"],
+    "must_keep": ["UW Advising"],
+    "note": "Email without an explicit person's name."
+  },
+  {
+    "text": "My neighbors suggested I call 360-555-0123 to ask about the Burke Museum.",
+    "must_hide": ["360-555-0123"],
+    "must_keep": ["neighbors", "Burke Museum"],
+    "note": "Common noun and museum name must stay."
+  },
+  {
+    "text": "I am Noor Ali. My student number is 9876543. My email is noor.ali@example.com. I need help with MyUW.",
+    "must_hide": ["Noor Ali", "9876543", "noor.ali@example.com"],
+    "must_keep": ["MyUW"],
+    "note": "Name, student number and email together."
+  },
+  {
+    "text": "They told me to ask the Career & Internship Center about internships.",
+    "must_hide": [],
+    "must_keep": ["They", "Career & Internship Center"],
+    "note": "No personal information in the question."
+  },
+  {
+    "text": "My name is Kai. Please call 206-555-0188 or write to kai@example.org about an Odegaard Library book.",
+    "must_hide": ["Kai", "206-555-0188", "kai@example.org"],
+    "must_keep": ["Odegaard Library"],
+    "note": "Given name, phone and email in one question."
   }
 ]
