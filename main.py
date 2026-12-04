@@ -54,7 +54,12 @@ def handle_email(email):
     # Runs one email through every tool. Returns the record for data/history.json.
 
     # 1. Translate to English, then hide personal details. The tools after the guard only see the hidden version.
-    english = to_english(email["subject"] + ". " + email["body"])
+    text = email["subject"] + ". " + email["body"]
+    try:
+        english = to_english(text)
+    except ValueError:
+        # The language tool failed 3 times. Use the email as it is, so the guard and the other tools still run.
+        english = {"language": "unknown", "english_text": text}
     question = redact(english["english_text"])["redacted_text"]
     office = classify(question)["office"]
 
