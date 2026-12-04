@@ -1,19 +1,35 @@
-"""Husky Help Desk: joins the five tools into one assistant that answers UW students from policy text.
+"""Husky Help Desk: reads student emails from a JSON file, replies to each one, and saves a history for staff.
 
-Run from the project folder:  python3 main.py
-Type a question, "demo" to send the 10 questions in data/cases.json, or "quit" to stop.
-The policies are in data/policies.json. This assistant does not browse the web.
+Run from the project folder:
+    python3 main.py data/test_emails.json
+
+The emails file is a list like this:
+    [{"time": "2026-12-01 09:15", "email_id": "lee.park@example.com",
+      "subject": "Transcript fee", "body": "Hello, how much does an official transcript cost? Thanks, Lee"}]
+
+For each email the assistant decides one of three things:
+    refused   the email asks for private data, so we politely say no
+    human     a person at the office must reply (no policy fits, or the student wants a decision)
+    answered  we reply with sentences from a policy that Fact Checking says are true
+
+Every email is added to data/history.json, so staff can see what the assistant did.
+The private records (data/private_records.json) are never read here, so they can never end up in a reply.
 """
-from llm.details import extract
+import json
+import sys
+
 from llm.fact_check import check_answer
+from llm.guard import is_sensitive, refusal_reply
+from llm.human_check import needs_human, human_reply
 from llm.language import to_english
 from llm.privacy import redact
 from llm.reply import draft_policy_answer
 from llm.sorter import classify
-from llm.utils import load_data
+from llm.utils import load_data, save_data
 
 
 def office_policies(office):
+    # Returns every policy that belongs to the office.
     policies = []
     for policy in load_data("policies.json"):
         if policy["office"] == office:
@@ -21,62 +37,144 @@ def office_policies(office):
     return policies
 
 
-def handle_question(message):
-    """Runs one question through every tool and prints a checked answer."""
-    english = to_english(message)
-    redacted = redact(english["english_text"])
-    question = redacted["redacted_text"]
-    sorted_question = classify(question)
-    print(f"[{english['language']} | {sorted_question['office']} | {sorted_question['urgency']}]")
+def load_history():
+    # Returns the history list. If the file does not exist yet, start with an empty list.
+    try:
+        return load_data("history.json")
+    except FileNotFoundError:
+        return []
 
-    policies = office_policies(sorted_question["office"])
-    if not policies:
-        print("Please contact the UW office that handles this question.")
-        return
-    draft = draft_policy_answer(question, policies)
+
+def polite_reply(body):
+    # Puts a greeting before the reply and a closing after it.
+    return "Hello,\n\n" + body + "\n\nBest regards,\nHusky Help Desk"
+
+
+def handle_email(email):
+    # Runs one email through every tool. Returns the record for data/history.json.
+
+    # 1. Translate to English, then hide personal details. The tools below only see the hidden version.
+    english = to_english(email["subject"] + ". " + email["body"])
+    question = redact(english["english_text"])["redacted_text"]
+    office = classify(question)["office"]
+
+    # The record starts with the email exactly as it came in. We fill in the rest below.
+    record = {
+        "time": email["time"],
+        "email_id": email["email_id"],
+        "subject": email["subject"],
+        "body": email["body"],
+        "language": english["language"],
+        "office": office,
+        "decision": "",
+        "reply": "",
+        "policy": None,
+        "left_out": [],
+        "staff_note": "",
+    }
+
+    # 2. Refused: the email asks for private data.
+    sensitive = is_sensitive(question)
+    if sensitive["sensitive"]:
+        record["decision"] = "refused"
+        record["reply"] = polite_reply(refusal_reply())
+        record["staff_note"] = ("The email asked for private data. " + sensitive["reason"] +
+                                " The assistant said no. Check if " + email["email_id"] +
+                                " sent more emails like this.")
+        return record
+
+    # 3. Human: no office handles it, or the student wants a decision about their own case.
+    human = needs_human(question, office)
+    if human["human"]:
+        record["decision"] = "human"
+        record["reply"] = polite_reply(human_reply(office))
+        if office == "unknown":
+            record["staff_note"] = (human["reason"] + " A staff member must find the right office and reply to " +
+                                    email["email_id"] + ".")
+        else:
+            record["staff_note"] = (human["reason"] + " A " + office + " staff member must reply to " +
+                                    email["email_id"] + ".")
+        return record
+
+    # 4. Draft an answer from the office's policies.
+    draft = draft_policy_answer(question, office_policies(office))
     if draft["policy"] is None:
-        print("Please contact the office. No policy here answers this question.")
-        return
+        record["decision"] = "human"
+        record["reply"] = polite_reply(human_reply(office))
+        record["staff_note"] = ("No " + office + " policy answers this question. A " + office +
+                                " staff member must reply to " + email["email_id"] + ".")
+        return record
 
-    # Keep only the sentences that Fact Checking says the policy supports.
+    # 5. Fact Checking: keep the supported sentences, put the others in left_out.
     checked = check_answer(draft["answer"], draft["policy"]["text"])
+    kept = []
     for check in checked["checks"]:
         if check["status"] == "supported":
-            print("- " + check["claim"])
+            kept.append(check["claim"])
         else:
-            print("- [left out, not in the policy] " + check["claim"])
+            record["left_out"].append(check["claim"])
 
-    details = extract(draft["policy"]["text"])
-    for key in ["deadlines", "fees", "required_documents"]:
-        if details[key]:
-            print(key.replace("_", " ").capitalize() + ": " + ", ".join(details[key]))
-    print("Source: " + draft["policy"]["title"] + ", " + draft["policy"]["url"])
+    # If no sentence was supported, a person must reply instead.
+    if len(kept) == 0:
+        record["decision"] = "human"
+        record["reply"] = polite_reply(human_reply(office))
+        record["staff_note"] = ("The draft answer had no sentence that the policy supports. A " + office +
+                                " staff member must reply to " + email["email_id"] + ".")
+        return record
+
+    # 6. Answered.
+    title = draft["policy"]["title"]
+    url = draft["policy"]["url"]
+    record["decision"] = "answered"
+    record["reply"] = polite_reply(" ".join(kept) + "\n\nYou can read more here: " + title + ", " + url)
+    record["policy"] = {"title": title, "url": url}
+    if len(record["left_out"]) == 0:
+        record["staff_note"] = "Answered from the " + title + " policy. Nothing to do."
+    else:
+        record["staff_note"] = ("Answered from the " + title + " policy, but " + str(len(record["left_out"])) +
+                                " sentence(s) were left out because the policy does not support them. "
+                                "Check that the reply still answers the question.")
+    return record
 
 
-def run(message):
+def error_record(email, error):
+    # If a tool fails (the LLM gave a bad answer 3 times), save the email so a person can reply.
+    return {
+        "time": email["time"],
+        "email_id": email["email_id"],
+        "subject": email["subject"],
+        "body": email["body"],
+        "language": "unknown",
+        "office": "unknown",
+        "decision": "human",
+        "reply": polite_reply(human_reply("unknown")),
+        "policy": None,
+        "left_out": [],
+        "staff_note": "The assistant had an error (" + str(error) + "). A staff member must reply to " +
+                      email["email_id"] + ".",
+    }
+
+
+# ---- The program starts here ----
+
+# The emails file comes from the command line. If none is given, use data/test_emails.json.
+if len(sys.argv) > 1:
+    emails_file = sys.argv[1]
+else:
+    emails_file = "data/test_emails.json"
+
+with open(emails_file, encoding="utf-8") as file:
+    emails = json.load(file)
+
+history = load_history()
+for email in emails:
+    print("Email from " + email["email_id"] + ": " + email["subject"])
     try:
-        handle_question(message)
-    except NotImplementedError as error:
-        print("Not ready yet:", error)
-    except (ValueError, ConnectionError) as error:
-        print("Sorry, we couldn't process this. Please try again.", error)
+        record = handle_email(email)
+    except ValueError as error:
+        record = error_record(email, error)
+    history.append(record)
+    save_data("history.json", history)   # save after every email, so nothing is lost if the program stops
+    print("  -> " + record["decision"] + " (" + record["office"] + ")")
 
-
-def main():
-    print("Husky Help Desk. Type a question, demo, or quit.")
-    while True:
-        message = input("\n> ").strip()
-        if message.lower() in ("quit", "exit"):
-            break
-        if not message:
-            continue
-        if message.lower() == "demo":
-            for case in load_data("cases.json")["cases"]:
-                print("\n> " + case["message"])
-                run(case["message"])
-            continue
-        run(message)
-
-
-if __name__ == "__main__":
-    main()
+print("Done. " + str(len(emails)) + " emails added to data/history.json")
