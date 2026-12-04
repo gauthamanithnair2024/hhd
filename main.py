@@ -13,7 +13,10 @@ For each email the assistant decides one of three things:
     answered  we reply with sentences from a policy that Fact Checking says are true
 
 Every email is added to data/history.json, so staff can see what the assistant did.
-The private records (data/private_records.json) are never read here, so they can never end up in a reply.
+No reply and no answer prompt ever includes data/private_records.json or data/history.json.
+(The guard reads the names in private_records.json only to spot emails that ask about them.)
+
+If one email causes an error, it is saved as "human" so a person can reply, and the next email still runs.
 """
 import json
 import sys
@@ -40,9 +43,47 @@ def office_policies(office):
 def load_history():
     # Returns the history list. If the file does not exist yet, start with an empty list.
     try:
-        return load_data("history.json")
+        history = load_data("history.json")
     except FileNotFoundError:
         return []
+    except json.JSONDecodeError:
+        # Never overwrite a broken history: it may hold records that staff still need.
+        print("data/history.json is not valid JSON. Fix it or move it somewhere else, then run again.")
+        sys.exit(1)
+    if type(history) != list:
+        print("data/history.json must be a list of records. Fix it or move it somewhere else, then run again.")
+        sys.exit(1)
+    return history
+
+
+def load_emails(emails_file):
+    # Returns the list of emails in the file, or stops with a clear message if the file is wrong.
+    try:
+        with open(emails_file, encoding="utf-8") as file:
+            emails = json.load(file)
+    except FileNotFoundError:
+        print("Could not find the emails file: " + emails_file)
+        sys.exit(1)
+    except json.JSONDecodeError as error:
+        print("The emails file is not valid JSON: " + emails_file + " (" + str(error) + ")")
+        sys.exit(1)
+    if type(emails) != list:
+        print("The emails file must be a list of emails, like [{...}, {...}].")
+        sys.exit(1)
+    return emails
+
+
+def clean_email(email):
+    # Makes sure the email has all four keys as text, so a missing subject or body does not crash the tools.
+    if type(email) != dict:
+        email = {"body": str(email)}
+    cleaned = {}
+    for key in ["time", "email_id", "subject", "body"]:
+        value = email.get(key)
+        if value is None:
+            value = ""
+        cleaned[key] = str(value)
+    return cleaned
 
 
 def polite_reply(body):
@@ -57,8 +98,8 @@ def handle_email(email):
     text = email["subject"] + ". " + email["body"]
     try:
         english = to_english(text)
-    except ValueError:
-        # The language tool failed 3 times. Use the email as it is, so the guard and the other tools still run.
+    except Exception:
+        # The language tool failed. Use the email as it is, so the guard and the other tools still run.
         english = {"language": "unknown", "english_text": text}
     question = redact(english["english_text"])["redacted_text"]
     office = classify(question)["office"]
@@ -146,8 +187,8 @@ def handle_email(email):
 
 
 def error_record(email, error):
-    # If a tool fails (the LLM gave a bad answer 3 times), save the email so a person can reply.
-    return {
+    # A tool failed on this email. We still save a full record, so a person can reply.
+    record = {
         "time": email["time"],
         "email_id": email["email_id"],
         "subject": email["subject"],
@@ -162,6 +203,19 @@ def error_record(email, error):
                       email["email_id"] + ".",
     }
 
+    # Even after an error, an email that asks for private data must still get a polite no.
+    try:
+        sensitive = is_sensitive(email["subject"] + ". " + email["body"])
+    except Exception:
+        sensitive = {"sensitive": False}
+    if sensitive["sensitive"]:
+        record["decision"] = "refused"
+        record["reply"] = polite_reply(refusal_reply())
+        record["staff_note"] = ("The email asked for private data. " + sensitive["reason"] +
+                                " The assistant said no (after an error: " + str(error) + "). Check if " +
+                                email["email_id"] + " sent more emails like this.")
+    return record
+
 
 # ---- The program starts here ----
 
@@ -171,18 +225,23 @@ if len(sys.argv) > 1:
 else:
     emails_file = "data/test_emails.json"
 
-with open(emails_file, encoding="utf-8") as file:
-    emails = json.load(file)
-
+emails = load_emails(emails_file)
 history = load_history()
+errors = 0
 for email in emails:
+    email = clean_email(email)
     print("Email from " + email["email_id"] + ": " + email["subject"])
     try:
         record = handle_email(email)
-    except ValueError as error:
+    except Exception as error:
+        # One bad email must not stop the others. Save it for a person instead.
+        errors += 1
+        print("  !! error: " + str(error))
         record = error_record(email, error)
     history.append(record)
     save_data("history.json", history)   # save after every email, so nothing is lost if the program stops
     print("  -> " + record["decision"] + " (" + record["office"] + ")")
 
 print("Done. " + str(len(emails)) + " emails added to data/history.json")
+if errors > 0:
+    print(str(errors) + " email(s) had an error and were saved for a person. Is Ollama running? (ollama serve)")
