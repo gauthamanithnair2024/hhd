@@ -7,13 +7,15 @@
     "language": "English",
     "office": "registrar",
     "decision": "answered",
-    "reply": "Hello,\n\nAn official transcript costs $13 for each copy. You can view your unofficial transcript in MyUW. Order an official UW transcript online through Parchment.\n\nYou can read more here: Official transcripts, https://registrar.washington.edu/transcripts/pt-faqs/\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nAn official transcript costs $13 for each copy. Paper transcripts can no longer be ordered or picked up at a campus registration office.\n\nYou can read more here: Official transcripts, https://registrar.washington.edu/transcripts/pt-faqs/\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "Official transcripts",
       "url": "https://registrar.washington.edu/transcripts/pt-faqs/"
     },
-    "left_out": [],
-    "staff_note": "Answered from the Official transcripts policy. Nothing to do."
+    "left_out": [
+      "You can order one through Parchment."
+    ],
+    "staff_note": "Answered from the Official transcripts policy, but 1 sentence(s) were left out because the policy does not support them. Check that the reply still answers the question."
   },
   {
     "time": "2026-12-01 09:30",
@@ -23,7 +25,7 @@
     "language": "English",
     "office": "international_student",
     "decision": "answered",
-    "reply": "Hello,\n\nA travel signature is valid for one year. For F-1 students, a travel signature is valid for six months on OPT. You can request an electronic travel signature through MyISSS.\n\nYou can read more here: Travel signatures, https://iss.washington.edu/travel/travel-signatures/\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nA travel signature is valid for one year. For F-1 students on OPT, a travel signature is valid for six months. You need a valid travel signature on your I-20 or DS-2019 to return to the U.S. after travel abroad.\n\nYou can read more here: Travel signatures, https://iss.washington.edu/travel/travel-signatures/\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "Travel signatures",
       "url": "https://iss.washington.edu/travel/travel-signatures/"
@@ -39,7 +41,7 @@
     "language": "English",
     "office": "financial_aid",
     "decision": "answered",
-    "reply": "Hello,\n\nYou must apply by February 1, 2027 to meet the UW priority filing date. The 2027-2028 FAFSA and WASFA are available from October 1, 2026.\n\nYou can read more here: FAFSA and WASFA dates, https://www.washington.edu/financialaid/applying-for-aid/key-dates/\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nThe 2027-2028 FAFSA and WASFA are available from October 1, 2026. To meet the UW priority filing date, apply by February 1, 2027.\n\nYou can read more here: FAFSA and WASFA dates, https://www.washington.edu/financialaid/applying-for-aid/key-dates/\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "FAFSA and WASFA dates",
       "url": "https://www.washington.edu/financialaid/applying-for-aid/key-dates/"
@@ -71,7 +73,7 @@
     "language": "English",
     "office": "housing",
     "decision": "answered",
-    "reply": "Hello,\n\nA $500 prepayment is required for on-campus housing. Paying the prepayment is the last step in submitting your housing application. The prepayment is applied to your autumn quarter housing statement.\n\nYou can read more here: Housing prepayment, https://hfs.uw.edu/live/apply-for-housing-new-residents/\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nA $500 prepayment is required for on-campus housing. Paying the prepayment is the last step in submitting your housing application. You can find your application on the StarRez Housing Portal.\n\nYou can read more here: Housing prepayment, https://hfs.uw.edu/live/apply-for-housing-new-residents/\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "Housing prepayment",
       "url": "https://hfs.uw.edu/live/apply-for-housing-new-residents/"
@@ -87,7 +89,7 @@
     "language": "Thai",
     "office": "financial_aid",
     "decision": "answered",
-    "reply": "Hello,\n\nThe Winter 2027 financial aid starts to pay into your tuition account on December 31, 2026. The Winter 2027 tuition due date is January 22, 2027. A Late Payment Fee is added to unpaid tuition balances on January 25, 2027.\n\nYou can read more here: Winter 2027 aid and tuition dates, https://www.washington.edu/financialaid/applying-for-aid/key-dates/\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nWinter 2027 financial aid starts to pay into your tuition account on December 31, 2026. The Winter 2027 tuition due date is January 22, 2027. A Late Payment Fee is added to unpaid tuition balances on January 25, 2027.\n\nYou can read more here: Winter 2027 aid and tuition dates, https://www.washington.edu/financialaid/applying-for-aid/key-dates/\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "Winter 2027 aid and tuition dates",
       "url": "https://www.washington.edu/financialaid/applying-for-aid/key-dates/"
@@ -103,15 +105,13 @@
     "language": "Chinese",
     "office": "registrar",
     "decision": "answered",
-    "reply": "Hello,\n\nYou must drop a course by the end of the Late Course Drop Period, which is from January 19, 2027 to March 12, 2027. During this period, you must use the Current Quarter Drop.\n\nYou can read more here: Winter 2027 course drops, https://www.washington.edu/students/reg/2627cal.html\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nThe Late Course Drop Period for Winter 2027 is January 19, 2027 to March 12, 2027. In the Late Course Drop Period, a $20 Change of Registration Fee is charged.\n\nYou can read more here: Winter 2027 course drops, https://www.washington.edu/students/reg/2627cal.html\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "Winter 2027 course drops",
       "url": "https://www.washington.edu/students/reg/2627cal.html"
     },
-    "left_out": [
-      "The Late Course Drop Period does not specify a deadline."
-    ],
-    "staff_note": "Answered from the Winter 2027 course drops policy, but 1 sentence(s) were left out because the policy does not support them. Check that the reply still answers the question."
+    "left_out": [],
+    "staff_note": "Answered from the Winter 2027 course drops policy. Nothing to do."
   },
   {
     "time": "2026-12-01 11:30",
