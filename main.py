@@ -19,20 +19,13 @@ import json
 import sys
 
 from llm.fact_check import check_answer
+from llm.guard import is_sensitive, refusal_reply
+from llm.human_check import needs_human, human_reply
 from llm.language import to_english
 from llm.privacy import redact
+from llm.reply import draft_policy_answer
+from llm.sorter import classify
 from llm.utils import load_data, save_data
-
-# TEMPORARY: these tools are not merged into dev yet, so we use simple stand-ins.
-# When a real tool is merged, change its line, for example:
-#     from llm.sorter import classify
-#     from llm.reply import draft_policy_answer
-#     from llm.guard import is_sensitive, refusal_reply
-#     from llm.human_check import needs_human, human_reply
-from llm.placeholders import classify
-from llm.placeholders import draft_policy_answer
-from llm.placeholders import is_sensitive, refusal_reply
-from llm.placeholders import needs_human, human_reply
 
 
 def office_policies(office):
@@ -54,7 +47,7 @@ def load_history():
 
 def polite_reply(body):
     # Puts a greeting before the reply and a closing after it.
-    return "Hello,\n\nThank you for your email. " + body + "\n\nBest regards,\nHusky Help Desk"
+    return "Hello,\n\n" + body + "\n\nBest regards,\nHusky Help Desk"
 
 
 def handle_email(email):
