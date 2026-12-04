@@ -87,7 +87,7 @@ def choose_policy(question, policies):
     prompt = build_choose_prompt(question, policies)
     for _ in range(3):
         response = ollama.generate(model="llama3.2", prompt=prompt, format="json",
-                                   options={"num_predict": 50})
+                                   options={"num_predict": 50, "temperature": 0})
         answer = read_json(response["response"])
         try:
             number = int(answer.get("number"))
@@ -160,7 +160,7 @@ def draft_policy_answer(question, policies):
     prompt = build_prompt(question, policy)
     for _ in range(3):
         response = ollama.generate(model="llama3.2", prompt=prompt, format="json",
-                                   options={"num_predict": 500})
+                                   options={"num_predict": 500, "temperature": 0})
         answer = str(read_json(response["response"]).get("answer", "")).strip()
         # Ask again if the answer is empty or has a number the policy never gives.
         if answer and numbers_in_policy(answer, policy["text"]):
