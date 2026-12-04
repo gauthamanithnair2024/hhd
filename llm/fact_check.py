@@ -41,6 +41,10 @@ COMMON_WORDS = ["a", "an", "the", "is", "are", "be", "to", "of", "for", "and", "
                 "by", "your", "you", "it", "its", "can", "must", "this", "that", "with", "from", "each",
                 "any", "if", "who", "not", "no", "do", "does"]
 
+# Words that can flip the meaning of a sentence. A sentence with one of these always goes to the LLM.
+NEGATION_WORDS = ["no", "not", "never", "cannot", "can't", "don't", "doesn't", "won't", "isn't", "aren't",
+                  "longer", "only", "without", "unless", "except"]
+
 instruction = """You are a careful fact checker for the University of Washington help desk.
 You get a policy and one sentence from a draft answer. Decide if the policy supports the sentence."""
 
@@ -126,6 +130,25 @@ def missing_share(sentence, policy_text):
     return missing / important
 
 
+def has_negation(text):
+    # True if the text has a word like "not" or "no longer", which can flip what a sentence means.
+    for word in text.lower().split():
+        if word.strip(".,;:!?()") in NEGATION_WORDS:
+            return True
+    return False
+
+
+def inside_one_policy_sentence(sentence, policy_text):
+    # True if every important word of the sentence is in ONE sentence of the policy,
+    # and neither of them has a negation word. Then the sentence is a short version of that policy sentence.
+    if has_negation(sentence):
+        return False
+    for policy_sentence in split_sentences(policy_text):
+        if missing_share(sentence, policy_sentence) == 0 and not has_negation(policy_sentence):
+            return True
+    return False
+
+
 def check_sentence(sentence, policy_text):
     # 1. A sentence copied word for word from the policy is supported. No LLM needed.
     if clean(sentence) in clean(policy_text):
@@ -142,7 +165,12 @@ def check_sentence(sentence, policy_text):
     if missing_share(sentence, policy_text) > 0.5:
         return "unsupported"
 
-    # 4. Otherwise ask the LLM. Try up to 3 times.
+    # 4. If every important word is in one policy sentence (and nothing says "not"), it is a short
+    #    version of that sentence, like "Reset your password at Identity.UW". No LLM needed.
+    if inside_one_policy_sentence(sentence, policy_text):
+        return "supported"
+
+    # 5. Otherwise ask the LLM. Try up to 3 times.
     prompt = build_prompt(sentence, policy_text)
     tries = 0
     while tries < 3:

@@ -53,7 +53,7 @@ def polite_reply(body):
 def handle_email(email):
     # Runs one email through every tool. Returns the record for data/history.json.
 
-    # 1. Translate to English, then hide personal details. The tools below only see the hidden version.
+    # 1. Translate to English, then hide personal details. The tools after the guard only see the hidden version.
     english = to_english(email["subject"] + ". " + email["body"])
     question = redact(english["english_text"])["redacted_text"]
     office = classify(question)["office"]
@@ -74,7 +74,8 @@ def handle_email(email):
     }
 
     # 2. Refused: the email asks for private data.
-    sensitive = is_sensitive(question)
+    #    The guard gets the text BEFORE names are hidden, so it can see names like "Kevin" or "Westley".
+    sensitive = is_sensitive(english["english_text"])
     if sensitive["sensitive"]:
         record["decision"] = "refused"
         record["reply"] = polite_reply(refusal_reply())
@@ -92,7 +93,7 @@ def handle_email(email):
             record["staff_note"] = (human["reason"] + " A staff member must find the right office and reply to " +
                                     email["email_id"] + ".")
         else:
-            record["staff_note"] = (human["reason"] + " A " + office + " staff member must reply to " +
+            record["staff_note"] = (human["reason"] + " Staff at the " + office + " office must reply to " +
                                     email["email_id"] + ".")
         return record
 
@@ -101,14 +102,16 @@ def handle_email(email):
     if draft["policy"] is None:
         record["decision"] = "human"
         record["reply"] = polite_reply(human_reply(office))
-        record["staff_note"] = ("No " + office + " policy answers this question. A " + office +
-                                " staff member must reply to " + email["email_id"] + ".")
+        record["staff_note"] = ("No " + office + " policy answers this question. Staff at the " + office +
+                                " office must reply to " + email["email_id"] + ".")
         return record
 
     # 5. Fact Checking: keep the supported sentences, put the others in left_out.
     checked = check_answer(draft["answer"], draft["policy"]["text"])
     kept = []
     for check in checked["checks"]:
+        if check["claim"] in kept:
+            continue   # the same sentence twice: keep it only once
         if check["status"] == "supported":
             kept.append(check["claim"])
         else:
@@ -118,8 +121,8 @@ def handle_email(email):
     if len(kept) == 0:
         record["decision"] = "human"
         record["reply"] = polite_reply(human_reply(office))
-        record["staff_note"] = ("The draft answer had no sentence that the policy supports. A " + office +
-                                " staff member must reply to " + email["email_id"] + ".")
+        record["staff_note"] = ("The draft answer had no sentence that the policy supports. Staff at the " +
+                                office + " office must reply to " + email["email_id"] + ".")
         return record
 
     # 6. Answered.
