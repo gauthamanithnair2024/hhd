@@ -17,7 +17,7 @@ Raises ValueError if the LLM's answer can't be used.
 Test it: python3 llm/privacy.py      Score it: python3 score.py privacy
 """
 import ollama
-
+import re
 # This lets the file work both as "python3 llm/privacy.py" and as "from llm.privacy import ...".
 if __package__:
     from .utils import read_json
@@ -30,13 +30,39 @@ NOT_NAMES = ["someone", "somebody", "anyone", "everyone", "nobody", "neighbor", 
              "owner", "resident", "residents", "we", "they", "i", "me", "my"]
 
 
-instruction = """TODO: say who the LLM is and what it must do."""
+instruction = """You are a precise information-extraction tool. You do not rewrite or summarize text.
+Given a student's question, extract only items that appear in it. """
 
-context = """TODO: the labels, rules and facts the LLM needs."""
+context = """Find:
+- names: full or partial person names (not UW offices, systems, or buildings)
+- student_numbers: 7-digit student numbers
+- phones: phone numbers, in any format
+- emails: email addresses (must contain "@")
+- uw_terms: UW offices, websites, systems, libraries, buildings, or other public UW terms  """
 
-examples = """TODO: a few examples of input and the exact output you want."""
+examples = """ 
+Example 1: {
+Query: "I am Sam Lee, student number 2412345. How do I reset my UW NetID password?"
+Return: {"names": ["Sam Lee"], "student_numbers": ["2412345"], "phones": [], "emails": [], "uw_terms": ["UW NetID"]}.
+}
 
-output_format = """TODO: the exact JSON the LLM must return."""
+Example 2: {
+Query: "I am Miguel and like anyone I am looking for the UW sports mail to send a complain, please text me at +52 4422825448"
+Return: {"names": ["Miguel"], "student_numbers": [], "phones": ["+52 4422825448"], "emails": [], "uw_terms": ["UW sports"]}.
+ 
+}
+
+Example 3: {
+Query: "I am Jorge Arturo de la Peña, how can I get a book from Suzallo library? btw my Uw id is 3416433 and mail is JAVP@uw.edu"
+Return: {"names": ["Jorge Arturo de la Peña"], "student_numbers": ["3416433"], "phones": [], "emails": ["JAVP@uw.edu"], "uw_terms": ["Suzallo library"]}.
+}
+
+"""
+
+output_format = """Copy every item EXACTLY as it appears in the query. Do not normalize, translate, reformat, or fix capitalization.
+If a category has nothing, return an empty list for it. Do not invent items to fill the schema.
+Output ONLY JSON with this format
+ : {"names": [...], "student_numbers": [...], "phones": [...], "emails": [...], "uw_terms": [...]}."""
 
 
 def build_prompt(text):
@@ -48,22 +74,66 @@ def build_prompt(text):
 Output:</query>"""
     return prompt
 
+def should_hide(word, key, input_text, uw_terms):
+
+    if not word or word not in input_text:
+        return input_text, 0
+
+    if key == "names":
+        if word.lower() in NOT_NAMES or word[0].islower() or len(word) == 1:
+            return input_text, 0
+        
+        if any(term and (word.lower() in term.lower() or term.lower() in word.lower()) for term in uw_terms):
+            return input_text, 0
+    
+    if key == "emails" and "@" not in word:
+        return input_text, 0
+
+    if key == "names":
+        pattern = r"\b" + re.escape(word) + r"\b"
+    else:
+        pattern = r"(?<!\w)" + re.escape(word) + r"(?!\w)"
+
+    return re.subn(pattern, PLACEHOLDERS[key], input_text)
+ 
 
 def redact(text):
-    # TODO: write this function. The docstring at the top of this file is the contract.
-    # A plan that works well:
-    # 1. Ask the LLM to list what it finds, not to rewrite the text. Ask for JSON with one list for each
-    #    key of PLACEHOLDERS, plus a list of uw_terms (UW offices, websites and systems). Call
-    #    ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500}),
-    #    and read output.response with read_json. If a list is missing, ask again (up to 3 tries),
-    #    then raise ValueError.
-    # 2. Your code, not the LLM, replaces each listed item in the text with its PLACEHOLDERS value
-    #    and counts the items it hides. Skip an item that is not a personal detail: a word in NOT_NAMES,
-    #    a name that starts with a small letter, an email without an @, one letter, or a part of one of
-    #    the uw_terms (or a long phrase that has one in it).
-    #    A helper function such as should_hide(item, key, text, uw_terms) keeps this short.
-    # 3. Return {"redacted_text": ..., "items_hidden": ...}.
-    raise NotImplementedError("redact is not written yet")
+
+    prompt = build_prompt(text)
+    needed_keys = list(PLACEHOLDERS.keys()) + ["uw_terms"]
+    terms = {}
+
+    for consult in range(3):     
+        ollama_reply = ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500})
+        terms = read_json(ollama_reply.response)
+        good_response = True 
+
+        if terms == {}:
+            good_response = False 
+        else: 
+            for key in needed_keys:
+                if key not in terms or type(terms[key]) != list:
+                    good_response = False
+        
+        if good_response: 
+            break
+
+    if not good_response:
+        raise ValueError("Ollama gave 3 answers that could not be used.")
+
+
+    redacted_items = 0
+
+    for key in PLACEHOLDERS:
+        for item in terms[key]:
+            text, n = should_hide(item, key, text, terms["uw_terms"])
+            redacted_items = redacted_items + n
+    
+    
+    redact_output = {"redacted_text": text, "items_hidden": redacted_items}
+
+    return redact_output
+  
 
 
 if __name__ == "__main__":

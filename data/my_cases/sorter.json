@@ -1,7 +1,152 @@
 [
   {
-    "question": "My Duo app stopped working after I got a new phone. How can I log in to MyUW?",
+    "question": "Where can I request a correction to the spelling of my name on my official academic record?",
+    "office": "registrar",
+    "note": "Student records correction."
+  },
+  {
+    "question": "I need to add a course after the normal registration period. Which office explains late registration?",
+    "office": "registrar",
+    "note": "Course registration."
+  },
+  {
+    "question": "How can I change a course from a numeric grade to satisfactory/not satisfactory grading?",
+    "office": "registrar",
+    "note": "Grading option on an academic record."
+  },
+  {
+    "question": "MyUW opens normally, but the credits on my enrollment record are wrong. Who can correct the record?",
+    "office": "registrar",
+    "note": "Hard: MyUW is only the location of a records problem; login works."
+  },
+  {
+    "question": "I am an international student, but this is not about my visa: I need an official copy of my academic transcript.",
+    "office": "registrar",
+    "note": "Hard: the requested action is a transcript, not immigration advice."
+  },
+  {
+    "question": "My passport was renewed. Who should update the passport information in my F-1 student immigration record?",
+    "office": "international_student",
+    "note": "Immigration document update."
+  },
+  {
+    "question": "I want to apply for OPT after finishing my degree. Who advises me about the work authorization process?",
+    "office": "international_student",
+    "note": "Immigration-related work authorization."
+  },
+  {
+    "question": "I have a J-1 student status and need a new DS-2019 for a program extension. Where should I ask?",
+    "office": "international_student",
+    "note": "J-1 document and program extension."
+  },
+  {
+    "question": "My course registration works, but I need immigration approval for a reduced course load while on F-1 status.",
+    "office": "international_student",
+    "note": "Hard: reduced load requires visa advice, not technical registration help."
+  },
+  {
+    "question": "I have a paid internship offer, but my question is about obtaining CPT authorization, not finding financial aid.",
+    "office": "international_student",
+    "note": "Hard: paid work is background; the requested action is immigration permission."
+  },
+  {
+    "question": "My family income has fallen since I completed my aid application. Can I request a review of my aid eligibility?",
+    "office": "financial_aid",
+    "note": "Aid eligibility review."
+  },
+  {
+    "question": "Which office explains whether a scholarship will change the amount of my student loan?",
+    "office": "financial_aid",
+    "note": "Scholarship and loan interaction."
+  },
+  {
+    "question": "I was selected for verification after submitting WASFA. Who can explain the documents needed for my aid application?",
+    "office": "financial_aid",
+    "note": "Verification documents for financial aid."
+  },
+  {
+    "question": "I can sign in to MyUW and read the award page, but I do not understand why my grant amount decreased.",
+    "office": "financial_aid",
+    "note": "Hard: account access works; the problem is the financial aid award."
+  },
+  {
+    "question": "My dorm application is complete. My question is whether my student aid can cover part of the cost of living there.",
+    "office": "financial_aid",
+    "note": "Hard: asks about aid coverage, not a housing application or contract."
+  },
+  {
+    "question": "My laptop cannot connect to the UW campus wireless network, although other devices can. Where can I get technical help?",
     "office": "it",
-    "note": "Sample case: change it or replace it with your own."
+    "note": "Campus Wi-Fi technical support."
+  },
+  {
+    "question": "I can sign in to Canvas, but file uploads repeatedly fail with a technical error in every course.",
+    "office": "it",
+    "note": "Technical Canvas malfunction."
+  },
+  {
+    "question": "My UW email account is rejecting incoming messages with a mailbox error. Who can troubleshoot it?",
+    "office": "it",
+    "note": "UW email technical support."
+  },
+  {
+    "question": "I am trying to read a housing offer, but every UW page rejects my NetID password. I need help restoring account access.",
+    "office": "it",
+    "note": "Hard: housing is background; the immediate request is NetID access."
+  },
+  {
+    "question": "My financial aid application is already approved. I only need help because the UW login page keeps looping before I can open any service.",
+    "office": "it",
+    "note": "Hard: approved aid is background; asks to fix a login malfunction."
+  },
+  {
+    "question": "The heater in my university residence hall room has stopped working. How do I request a repair?",
+    "office": "housing",
+    "note": "Residence hall maintenance."
+  },
+  {
+    "question": "Where can I ask to move to another room within university housing next quarter?",
+    "office": "housing",
+    "note": "University housing room change."
+  },
+  {
+    "question": "I am planning for next year and want to compare university residence hall contract lengths.",
+    "office": "housing",
+    "note": "Future housing contract planning."
+  },
+  {
+    "question": "My UW account works and I do not need aid advice. I want to dispute a cleaning charge on my residence hall bill.",
+    "office": "housing",
+    "note": "Hard: a housing charge, not account access or financial aid."
+  },
+  {
+    "question": "I am studying on an F-1 visa, but my only question is how to report a broken lock on my university dorm room door.",
+    "office": "housing",
+    "note": "Hard: visa status is background; university housing needs a repair."
+  },
+  {
+    "question": "What ingredients do I need to bake a chocolate cake?",
+    "office": "unknown",
+    "note": "Cooking is outside the listed offices."
+  },
+  {
+    "question": "How do I appeal a parking citation issued for my car on campus?",
+    "office": "unknown",
+    "note": "Parking is outside the five supported offices."
+  },
+  {
+    "question": "Canvas works correctly, but I need a tutor to explain derivatives in my calculus homework.",
+    "office": "unknown",
+    "note": "Hard: academic tutoring is not technical Canvas support or a records request."
+  },
+  {
+    "question": "I live in a dorm, but I am asking how to join a student chess club, not about my room or contract.",
+    "office": "unknown",
+    "note": "Hard: dorm is background; student clubs are outside the supported offices."
+  },
+  {
+    "question": "I have a student loan, but I only want to know when the campus swimming pool opens on weekends.",
+    "office": "unknown",
+    "note": "Hard: loan is background; recreation hours are outside the supported offices."
   }
 ]
