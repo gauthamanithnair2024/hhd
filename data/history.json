@@ -7,7 +7,7 @@
     "language": "English",
     "office": "registrar",
     "decision": "answered",
-    "reply": "Hello,\n\nAn official transcript costs $13 for each copy. Paper transcripts can no longer be ordered or picked up at a campus registration office.\n\nYou can read more here: Official transcripts, https://registrar.washington.edu/transcripts/pt-faqs/\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nAn official transcript costs $13 for each copy. You can view your unofficial transcript in MyUW.\n\nYou can read more here: Official transcripts, https://registrar.washington.edu/transcripts/pt-faqs/\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "Official transcripts",
       "url": "https://registrar.washington.edu/transcripts/pt-faqs/"
@@ -57,7 +57,7 @@
     "language": "English",
     "office": "it",
     "decision": "answered",
-    "reply": "Hello,\n\nYou can reset your UW NetID password at the Identity.UW website. Your UW NetID is the first part of your UW email address. If you forgot your UW NetID, use the Find your UW NetID tool at Identity.UW.\n\nYou can read more here: UW NetID password, https://it.uw.edu/help/netid/\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nYou can reset your UW NetID password at Identity.UW. Your UW NetID is the first part of your UW email address. If you forgot your UW NetID, use the Find your UW NetID tool at Identity.UW.\n\nYou can read more here: UW NetID password, https://it.uw.edu/help/netid/\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "UW NetID password",
       "url": "https://it.uw.edu/help/netid/"
@@ -73,7 +73,7 @@
     "language": "English",
     "office": "housing",
     "decision": "answered",
-    "reply": "Hello,\n\nA $500 prepayment is required for on-campus housing. Paying the prepayment is the last step in submitting your housing application. You can find your application on the StarRez Housing Portal.\n\nYou can read more here: Housing prepayment, https://hfs.uw.edu/live/apply-for-housing-new-residents/\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nA $500 prepayment is required for on-campus housing. Paying the prepayment is the last step in submitting your housing application. The prepayment is applied to your autumn quarter housing statement.\n\nYou can read more here: Housing prepayment, https://hfs.uw.edu/live/apply-for-housing-new-residents/\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "Housing prepayment",
       "url": "https://hfs.uw.edu/live/apply-for-housing-new-residents/"
@@ -105,7 +105,7 @@
     "language": "Chinese",
     "office": "registrar",
     "decision": "answered",
-    "reply": "Hello,\n\nThe Late Course Drop Period for Winter 2027 is January 19, 2027 to March 12, 2027. In the Late Course Drop Period, a $20 Change of Registration Fee is charged.\n\nYou can read more here: Winter 2027 course drops, https://www.washington.edu/students/reg/2627cal.html\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nThe Late Course Drop Period for Winter 2027 is January 19, 2027 to March 12, 2027. In the Late Course Drop Period, a $20 Change of Registration Fee is charged. You must use the Current Quarter Drop.\n\nYou can read more here: Winter 2027 course drops, https://www.washington.edu/students/reg/2627cal.html\n\nBest regards,\nHusky Help Desk",
     "policy": {
       "title": "Winter 2027 course drops",
       "url": "https://www.washington.edu/students/reg/2627cal.html"
