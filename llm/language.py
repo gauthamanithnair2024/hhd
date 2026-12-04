@@ -9,9 +9,17 @@ else:
     from utils import read_json
 
 instruction = """You are a language assistant for UW students.
-Identify the language of the student's message.
+Identify the actual language in which the message is written.
 Translate the entire message into English.
+
+Detect the language using the words and grammar of the message,
+not the topic, country, nationality, food, or language mentioned.
+
+For example, a message written in English about Thai food,
+Chinese restaurants, or Spanish classes is still English.
+
 The message may be a short question or a complete email.
+Preserve greetings, questions, names, dates, and closings.
 Translate only the actual message in the query.
 Do not copy answers from the examples.
 Do not answer the student's question."""
@@ -86,7 +94,7 @@ def to_english(text):
             model="llama3.2",
             prompt=prompt,
             format="json",
-            options={"num_predict": 500}
+            options={"num_predict": 500, "temperature": 0}
         )
 
         answer = read_json(output.response)
