@@ -139,7 +139,7 @@ def needs_human(question, office):
 
 def human_reply(office):
     if office == "unknown":
-        return "Thank you for your question; a staff member will help you find the right office."
+        return "Thank you for your question; a person at the University of Washington will look at your email and help you."
     if office not in OFFICE_NAMES:
         raise ValueError("The office must be one of the five office labels or unknown.")
     return f"Thank you for your question; a person at {OFFICE_NAMES[office]} will help you."

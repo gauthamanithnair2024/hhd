@@ -121,7 +121,7 @@
     "language": "English",
     "office": "unknown",
     "decision": "human",
-    "reply": "Hello,\n\nThank you for your question; a staff member will help you find the right office.\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nThank you for your question; a person at the University of Washington will look at your email and help you.\n\nBest regards,\nHusky Help Desk",
     "policy": null,
     "left_out": [],
     "staff_note": "None of the five offices handles this question. A staff member must find the right office and reply to oliver.smith@example.com."
@@ -134,7 +134,7 @@
     "language": "English",
     "office": "unknown",
     "decision": "human",
-    "reply": "Hello,\n\nThank you for your question; a staff member will help you find the right office.\n\nBest regards,\nHusky Help Desk",
+    "reply": "Hello,\n\nThank you for your question; a person at the University of Washington will look at your email and help you.\n\nBest regards,\nHusky Help Desk",
     "policy": null,
     "left_out": [],
     "staff_note": "None of the five offices handles this question. A staff member must find the right office and reply to ava.brown@example.com."
