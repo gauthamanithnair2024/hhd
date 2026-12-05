@@ -1,10 +1,183 @@
+
 [
   {
-    "question": "¿Cuándo tengo que pagar la matrícula de invierno en MyUW?",
+    "question": "ฉันต้องขอลายเซ็นใหม่บน I-20 ก่อนเดินทางกลับประเทศไทยไหม?",
+    "language": "Thai",
+    "keep": ["I-20"],
+    "note": "Thai question about international student travel documents."
+  },
+  {
+    "question": "我在哪里可以查看 MyUW 上的学费账单？",
+    "language": "Chinese",
+    "keep": ["MyUW"],
+    "note": "Chinese question about checking tuition bills."
+  },
+  {
+    "question": "¿Puedo solicitar FAFSA si soy estudiante internacional?",
     "language": "Spanish",
-    "keep": [
-      "MyUW"
-    ],
-    "note": "Sample case: change it or replace it with your own."
+    "keep": ["FAFSA"],
+    "note": "Spanish question about financial aid eligibility."
+  },
+  {
+    "question": "Hi!! I can't log in to Duo... What should I do???",
+    "language": "English",
+    "keep": ["Duo"],
+    "note": "English question testing exact text preservation."
+  },
+  {
+    "question": "Register.UW에서 수업을 어떻게 취소할 수 있나요?",
+    "language": "Korean",
+    "keep": ["Register.UW"],
+    "note": "Korean question about dropping a class."
+  },
+  {
+    "question": "MyUWで授業料の支払い期限を確認するにはどうすればいいですか？",
+    "language": "Japanese",
+    "keep": ["MyUW"],
+    "note": "Japanese question about tuition payment deadlines."
+  },
+  {
+    "question": "Comment puis-je réinitialiser mon mot de passe UW NetID ?",
+    "language": "French",
+    "keep": ["UW NetID"],
+    "note": "French question about resetting a password."
+  },
+  {
+    "question": "Wie kann ich mich bei Duo anmelden, wenn ich mein Handy verloren habe?",
+    "language": "German",
+    "keep": ["Duo"],
+    "note": "German question about losing a phone."
+  },
+  {
+    "question": "Làm thế nào để xem lịch học của tôi trên MyUW?",
+    "language": "Vietnamese",
+    "keep": ["MyUW"],
+    "note": "Vietnamese question about checking a class schedule."
+  },
+  {
+    "question": "كيف يمكنني التسجيل في المواد الدراسية عبر Register.UW؟",
+    "language": "Arabic",
+    "keep": ["Register.UW"],
+    "note": "Arabic question about registering for classes."
+  },
+  {
+    "question": "Where can I download my enrollment verification letter?",
+    "language": "English",
+    "keep": [],
+    "note": "English question without UW-specific terms."
+  },
+  {
+    "question": "¿Cómo puedo cambiar mi contraseña de UW NetID para acceder a MyUW?",
+    "language": "Spanish",
+    "keep": ["UW NetID", "MyUW"],
+    "note": "Spanish question containing two UW-specific terms."
+  },
+  {
+    "question": "如果我的 Duo 无法使用，我还能登录 MyUW 吗？",
+    "language": "Chinese",
+    "keep": ["Duo", "MyUW"],
+    "note": "Chinese question containing two UW-specific terms."
+  },
+  {
+    "question": "ฉันสามารถลงทะเบียนเรียนผ่าน Register.UW โดยไม่มี I-20 ได้ไหม?",
+    "language": "Thai",
+    "keep": ["Register.UW", "I-20"],
+    "note": "Thai question containing two UW-specific terms."
+  },
+  {
+    "question": "FAFSA 신청 마감일은 언제인가요?",
+    "language": "Korean",
+    "keep": ["FAFSA"],
+    "note": "Korean question about a financial aid deadline."
+  },
+  {
+    "question": "I need help with my I-20 before traveling abroad.",
+    "language": "English",
+    "keep": ["I-20"],
+    "note": "English question testing original text preservation."
+  },
+  {
+    "question": "¿Dónde puedo encontrar información sobre las becas de la universidad?",
+    "language": "Spanish",
+    "keep": [],
+    "note": "Spanish question without UW-specific terms."
+  },
+  {
+    "question": "ฉันจะติดต่อสำนักงานนักศึกษาต่างชาติได้ที่ไหน?",
+    "language": "Thai",
+    "keep": [],
+    "note": "Thai question about contacting the international student office."
+  },
+  {
+    "question": "在哪里可以申请学生宿舍？",
+    "language": "Chinese",
+    "keep": [],
+    "note": "Chinese question about student housing."
+  },
+  {
+    "question": "휴학을 신청하려면 어떤 서류가 필요한가요?",
+    "language": "Korean",
+    "keep": [],
+    "note": "Korean question about taking a leave of absence."
+  },
+  {
+    "question": "Can I change my major after my first quarter at UW?",
+    "language": "English",
+    "keep": ["UW"],
+    "note": "English question about changing majors."
+  },
+  {
+    "question": "¿Necesito actualizar mi I-20 después de cambiar de carrera?",
+    "language": "Spanish",
+    "keep": ["I-20"],
+    "note": "Spanish question about updating immigration documents."
+  },
+  {
+    "question": "MyUWにログインできない場合、どこに問い合わせればいいですか？",
+    "language": "Japanese",
+    "keep": ["MyUW"],
+    "note": "Japanese question about login support."
+  },
+  {
+    "question": "Comment puis-je consulter mes notes sur MyUW ?",
+    "language": "French",
+    "keep": ["MyUW"],
+    "note": "French question about checking grades."
+  },
+  {
+    "question": "Kann ich meinen Stundenplan in Register.UW ändern?",
+    "language": "German",
+    "keep": ["Register.UW"],
+    "note": "German question about changing a class schedule."
+  },
+  {
+    "question": "Tôi có cần gia hạn I-20 trước khi tốt nghiệp không?",
+    "language": "Vietnamese",
+    "keep": ["I-20"],
+    "note": "Vietnamese question about extending an I-20."
+  },
+  {
+    "question": "هل يمكنني تغيير كلمة المرور الخاصة بي في UW NetID؟",
+    "language": "Arabic",
+    "keep": ["UW NetID"],
+    "note": "Arabic question about changing a password."
+  },
+  {
+    "question": "  When is my tuition due on MyUW???  ",
+    "language": "English",
+    "keep": ["MyUW"],
+    "note": "English question testing preservation of leading and trailing spaces."
+  },
+  {
+    "question": "ฉันต้องใช้ Duo เพื่อเข้าสู่ระบบ MyUW หรือไม่?",
+    "language": "Thai",
+    "keep": ["Duo", "MyUW"],
+    "note": "Thai question containing two UW-specific terms."
+  },
+  {
+    "question": "如果我忘记了 UW NetID 密码，如何使用 Duo 登录 MyUW？",
+    "language": "Chinese",
+    "keep": ["UW NetID", "Duo", "MyUW"],
+    "note": "Chinese question containing three UW-specific terms."
   }
 ]
