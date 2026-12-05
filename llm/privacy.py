@@ -104,7 +104,7 @@ def redact(text):
     terms = {}
 
     for consult in range(3):     
-        ollama_reply = ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500})
+        ollama_reply = ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500, "temperature": 0})
         terms = read_json(ollama_reply.response)
         good_response = True 
 
