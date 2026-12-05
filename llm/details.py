@@ -130,7 +130,7 @@ def extract(policy_text):
     while tries < 3:
         tries += 1
         output = ollama.generate(model="llama3.2", prompt=prompt, format="json",
-                                 options={"num_predict": 500})
+                                 options={"num_predict": 500, "temperature": 0})
         answer = read_json(output.response)
         if not is_usable(answer):
             continue  # a key is missing or is not a list: ask again
