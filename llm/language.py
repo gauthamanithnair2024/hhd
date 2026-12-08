@@ -116,6 +116,36 @@ def to_english(text):
     raise ValueError("Could not get a valid translation")
 
 
+# ---------- Phase 3 (Weiwei): reply in the student's language ----------
+
+def from_english(text, language):
+    """Translates the assistant's English reply into the student's language.
+
+    Input:
+        text (str): the reply body in English, already checked by Fact Checking.
+        language (str): the language to_english found, such as "Thai", "Spanish" or "English".
+        Sample: "The Winter 2027 tuition due date is January 22, 2027.", "Spanish"
+
+    Output (dict):
+        language (str): the language of the returned text.
+        text (str): the reply in that language.
+        Sample: {"language": "Spanish",
+                 "text": "La fecha límite para pagar la matrícula de invierno 2027 es el 22 de enero de 2027."}
+
+    Rules:
+        - If language is "English" or "unknown", return the text unchanged (no LLM call).
+        - Every number in the English text (like 2027, 22, $20) must also be in the translation,
+          written with the same digits. Check this with code; if it fails, ask again (up to 3 tries).
+        - If it still fails, return the English text with language "English". Never raise an error:
+          an English reply is better than no reply.
+        - Use ollama.generate() with temperature 0 (this is an internal step).
+
+    Test it: python3 llm/language.py     Test cases: team/weiwei/cases.json
+    """
+    # TODO (Weiwei): write this function.
+    raise NotImplementedError("from_english is not written yet")
+
+
 if __name__ == "__main__":
     text = input("Question: ")
     print(to_english(text))

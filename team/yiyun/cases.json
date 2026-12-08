@@ -1,0 +1,16 @@
+[
+  {
+    "record": {"time": "2026-12-01 13:45", "email_id": "maya.ross@example.com", "subject": "Late drop", "body": "Hello, I missed the drop deadline because I was sick. Can you approve a late drop? Maya", "language": "English", "office": "registrar", "decision": "human", "reply": "", "policy": null, "left_out": [], "staff_note": "A staff member must review the student's individual request."},
+    "urgency": "high",
+    "subject_starts_with": "[URGENT] ",
+    "priority": "urgent",
+    "body_must_contain": ["maya.ross@example.com", "registrar", "Can you approve a late drop?"]
+  },
+  {
+    "record": {"time": "2026-12-01 14:00", "email_id": "oliver.smith@example.com", "subject": "Seattle weather", "body": "Hi, will it snow in Seattle tomorrow? Thanks, Oliver", "language": "English", "office": "unknown", "decision": "human", "reply": "", "policy": null, "left_out": [], "staff_note": "None of the five offices handles this question."},
+    "urgency": "low",
+    "subject_not_starts_with": "[URGENT]",
+    "priority": "normal",
+    "body_must_contain": ["oliver.smith@example.com", "unknown"]
+  }
+]

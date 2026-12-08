@@ -1,0 +1,15 @@
+[
+  {
+    "text": "The Winter 2027 tuition due date is January 22, 2027.",
+    "language": "Spanish",
+    "must_keep": ["22", "2027"],
+    "note": "Dates must keep the same digits."
+  },
+  {
+    "text": "An official transcript costs $13 for each copy.",
+    "language": "English",
+    "must_keep": ["$13"],
+    "expected_text": "An official transcript costs $13 for each copy.",
+    "note": "English stays exactly the same."
+  }
+]

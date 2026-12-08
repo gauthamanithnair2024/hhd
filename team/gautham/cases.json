@@ -1,0 +1,9 @@
+[
+  {
+    "note": "Fake Resend inbound webhooks for testing the server with MAIL_TEST_MODE=1. Add the real payload shape once confirmed in Resend's docs.",
+    "from": "lee.park@example.com",
+    "subject": "Transcript fee",
+    "text": "Hello, how much does an official transcript cost? Thanks, Lee",
+    "expected_decision": "answered"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "policy_id": "winter_aid",
+    "today": "2026-12-08",
+    "expected_dates": ["2026-12-31", "2027-01-22", "2027-01-25"],
+    "note": "All three dates are still upcoming."
+  },
+  {
+    "policy_id": "winter_aid",
+    "today": "2027-01-23",
+    "expected_dates": ["2027-01-25"],
+    "note": "Dates before today are left out."
+  }
+]
