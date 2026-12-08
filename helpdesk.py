@@ -17,7 +17,7 @@ from llm.language import to_english
 from llm.privacy import redact
 from llm.reply import draft_policy_answer
 from llm.sorter import classify
-from llm.utils import load_data
+from llm.utils import load_data, split_sentences
 
 
 def office_policies(office):
@@ -45,6 +45,37 @@ def clean_email(email):
 def polite_reply(body):
     # Puts a greeting before the reply and a closing after it.
     return "Hello,\n\n" + body + "\n\nBest regards,\nHusky Help Desk"
+
+
+def words(sentence):
+    # The lowercase words of a sentence, without punctuation.
+    cleaned = ""
+    for letter in sentence.lower():
+        if letter.isalnum() or letter in " $":
+            cleaned += letter
+        else:
+            cleaned += " "
+    return set(cleaned.split())
+
+
+def already_said(sentence, kept):
+    # True if one of the kept sentences says almost the same thing (most of its words are there).
+    sentence_words = words(sentence)
+    for kept_sentence in kept:
+        same = sentence_words & words(kept_sentence)
+        if len(same) >= 0.7 * len(sentence_words):
+            return True
+    return False
+
+
+def rest_of_policy(policy_text, kept):
+    # The policy sentences that the answer did not say yet, copied exactly from the policy.
+    # The answer is short, so this makes sure the student still gets every rule and step.
+    rest = []
+    for sentence in split_sentences(policy_text):
+        if not already_said(sentence, kept):
+            rest.append(sentence)
+    return rest
 
 
 def handle_email(email, thread=[]):
@@ -133,7 +164,11 @@ def handle_email(email, thread=[]):
     title = draft["policy"]["title"]
     url = draft["policy"]["url"]
     record["decision"] = "answered"
-    record["reply"] = polite_reply(" ".join(kept) + "\n\nYou can read more here: " + title + ", " + url)
+    body = " ".join(kept)
+    rest = rest_of_policy(draft["policy"]["text"], kept)
+    if len(rest) > 0:
+        body = body + "\n\nThe policy also says: " + " ".join(rest)
+    record["reply"] = polite_reply(body + "\n\nYou can read more here: " + title + ", " + url)
     record["policy"] = {"title": title, "url": url}
     if len(record["left_out"]) == 0:
         record["staff_note"] = "Answered from the " + title + " policy. Nothing to do."
