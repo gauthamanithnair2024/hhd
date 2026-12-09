@@ -1,3 +1,4 @@
+
 [
   {
     "text": "The Winter 2027 tuition due date is January 22, 2027.",
@@ -11,5 +12,98 @@
     "must_keep": ["$13"],
     "expected_text": "An official transcript costs $13 for each copy.",
     "note": "English stays exactly the same."
+  },
+  {
+    "text": "The tuition fee is $500.",
+    "language": "Thai",
+    "must_keep": ["$500"]
+  },
+  {
+    "text": "The registration deadline is January 22, 2027.",
+    "language": "Chinese",
+    "must_keep": ["22", "2027"]
+  },
+  {
+    "text": "Please submit your application by March 15.",
+    "language": "Thai",
+    "must_keep": ["15"]
+  },
+  {
+    "text": "The replacement student ID costs $25.",
+    "language": "Chinese",
+    "must_keep": ["$25"]
+  },
+  {
+    "text": "You must complete 12 credits.",
+    "language": "Spanish",
+    "must_keep": ["12"]
+  },
+  {
+    "text": "Please contact the office.",
+    "language": "unknown",
+    "must_keep": [],
+    "expected_text": "Please contact the office."
+  },
+  {
+    "text": "The office opens at 9 AM and closes at 5 PM.",
+    "language": "Thai",
+    "must_keep": ["9", "5"]
+  },
+  {
+    "text": "Your application fee is $85.",
+    "language": "Spanish",
+    "must_keep": ["$85"]
+  },
+  {
+    "text": "Please submit your I-20 document.",
+    "language": "Chinese",
+    "must_keep": ["I-20"]
+  },
+  {
+    "text": "You can register for courses through MyUW.",
+    "language": "Thai",
+    "must_keep": ["MyUW"]
+  },
+  {
+    "text": "Please contact the financial aid office.",
+    "language": "Spanish",
+    "must_keep": []
+  },
+  {
+    "text": "The deadline is December 11, 2026.",
+    "language": "English",
+    "must_keep": ["11", "2026"],
+    "expected_text": "The deadline is December 11, 2026."
+  },
+  {
+    "text": "The total fee is $150, including a $20 service fee.",
+    "language": "Chinese",
+    "must_keep": ["$150", "$20"]
+  },
+  {
+    "text": "Please allow 3 to 5 business days.",
+    "language": "Thai",
+    "must_keep": ["3", "5"]
+  },
+  {
+    "text": "You need to complete 15 credits by June 10, 2027.",
+    "language": "Spanish",
+    "must_keep": ["15", "10", "2027"]
+  },
+  {
+    "text": "Please reset your password using Duo.",
+    "language": "Chinese",
+    "must_keep": ["Duo"]
+  },
+  {
+    "text": "The payment is due at 11:59 PM.",
+    "language": "Thai",
+    "must_keep": ["11:59"]
+  },
+  {
+    "text": "The application fee is $50.",
+    "language": "English",
+    "must_keep": ["$50"],
+    "expected_text": "The application fee is $50."
   }
 ]

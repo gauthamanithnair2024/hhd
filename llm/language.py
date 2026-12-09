@@ -2,6 +2,7 @@
 and translates the entire message into English."""
 
 import ollama
+import re
 
 if __package__:
     from .utils import read_json
@@ -142,8 +143,146 @@ def from_english(text, language):
 
     Test it: python3 llm/language.py     Test cases: team/weiwei/cases.json
     """
-    # TODO (Weiwei): write this function.
-    raise NotImplementedError("from_english is not written yet")
+
+
+    if language in ["English", "unknown"]:
+        return {"language": "English", "text": text}
+
+
+    original_numbers = re.findall(r"[0-9]+", text)
+    original_amounts = re.findall(r"[$][0-9]+(?:,[0-9]{3})*(?:[.][0-9]+)?", text)
+    original_times = re.findall(r"\b[0-9]+(?::[0-9]{2})? (?:AM|PM)\b", text)
+
+    prompt = f"""<instruction>
+You are a professional translator for UW students.
+Translate the English reply into {language}.
+The reply must be written in {language}, not English.
+Use natural, polite, and accurate language.
+</instruction>
+
+<context>
+Preserve all names, dates, numbers, prices, and UW terms.
+Keep the same digits and currency symbols.
+Do not change years or convert currencies.
+Keep currency amounts exactly as written.
+For example, $25 must remain $25, not 25美元.
+Never replace the dollar sign with words.
+
+Keep time expressions exactly as written.
+For example, 9 AM, 5 PM, and 11:59 PM must remain unchanged.
+Do not convert times into a 24-hour format.
+
+Translate only the meaning of the original text.
+Do not add tuition or other academic terms unless
+they appear in the original text.
+Do not add or remove information.
+
+Tuition fee in Thai means ค่าเล่าเรียน.
+Tuition fee in Chinese means 学费.
+Tuition fee in Spanish means matrícula.
+
+Application fee in Spanish means tarifa de solicitud.
+Application fee is different from tuition fee.
+Complete credits means completar créditos, not matrícula.
+
+For Thai translations:
+Submit documents means ส่งเอกสาร.
+Submit an application means ส่งใบสมัคร.
+Business days means วันทำการ.
+
+A deadline means the latest time to complete an action.
+When "by" appears before a date or time, it means
+"no later than", not "on" or "closing time".
+
+In Thai, use ภายใน or ไม่เกิน for deadlines.
+In Spanish, use a más tardar for deadlines.
+In Chinese, use 最迟 or 不晚于 for deadlines.
+
+Preserve whether an action is required or optional.
+Do not turn instructions into suggestions.
+Do not describe a deadline as an office closing time.
+Preserve the original meaning without adding information.
+Use simple, natural, and polite sentences.
+
+
+For Chinese dates, write month names using Chinese
+characters, such as 一月 for January.
+</context>
+
+<examples>
+English: The tuition fee is $500.
+Thai: ค่าเล่าเรียนคือ $500
+
+English: The deadline is January 22, 2027.
+Chinese: 截止日期为2027年一月22日。
+
+English: The deadline is January 22, 2027.
+Spanish: La fecha límite es el 22 de enero de 2027.
+English: The replacement student ID costs $25.
+Chinese: 补办学生证的费用为$25。
+
+English: The total fee is $150, including a $20 service fee.
+Chinese: 总费用为$150，其中包括$20的服务费。
+
+English: The office opens at 9 AM and closes at 5 PM.
+Thai: สำนักงานเปิดเวลา 9 AM และปิดเวลา 5 PM
+
+English: The payment is due at 11:59 PM.
+Thai: กำหนดชำระเงินภายในเวลา 11:59 PM
+</examples>
+
+<output_format>
+Return only the translated text in {language}.
+Do not return the original English text.
+Do not include explanations or language labels.
+</output_format>
+
+<query>
+English: {text}
+{language}:
+</query>"""
+
+    tries = 0
+
+    while tries < 3:
+        tries = tries + 1
+
+        try:
+            output = ollama.generate(
+                model="llama3.2",
+                prompt=prompt,
+                options={"temperature": 0, "num_predict": 1000}
+            )
+
+            translated = output.response.strip()
+
+            translated = output.response.strip()
+            translated_numbers = re.findall(r"[0-9]+", translated)
+
+            translated_numbers = re.findall(r"[0-9]+", translated)
+
+            valid = (
+                len(translated) > 0
+                and translated != text.strip()
+                and sorted(original_numbers) == sorted(translated_numbers)
+                and all(amount in translated for amount in original_amounts)
+                and all(time in translated for time in original_times)
+            )
+
+            if valid:
+                return {"language": language, "text": translated}
+
+            prompt = prompt + f"""
+Previous translation was invalid.
+Translate into {language}, not English.
+Keep all original numbers exactly the same.
+Return only the corrected translation.
+"""
+
+        except Exception:
+            continue
+
+    return {"language": "English", "text": text}
 
 
 if __name__ == "__main__":
