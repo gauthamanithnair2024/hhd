@@ -6,8 +6,10 @@ import re
 
 if __package__:
     from .utils import read_json, split_sentences
+    from .model import MODEL
 else:
     from utils import read_json, split_sentences
+    from model import MODEL
 
 instruction = """You are a language assistant for UW students.
 Identify the actual language in which the message is written.
@@ -92,7 +94,7 @@ def to_english(text):
 
     while tries < 3 and not valid:
         output = ollama.generate(
-            model="llama3.2",
+            model=MODEL,
             prompt=prompt,
             format="json",
             options={"num_predict": 500, "temperature": 0}
@@ -319,7 +321,7 @@ English: {sentence}
         tries = tries + 1
         try:
             output = ollama.generate(
-                model="llama3.2",
+                model=MODEL,
                 prompt=prompt,
                 options={"temperature": 0, "num_predict": 300}
             )

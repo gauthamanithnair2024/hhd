@@ -26,8 +26,10 @@ import re
 
 if __package__:
     from .utils import load_data, read_json
+    from .model import MODEL
 else:
     from utils import load_data, read_json
+    from model import MODEL
 
 # Each pattern is checked on the lowercased email. \b means whole words only.
 KEYWORDS = [
@@ -166,7 +168,7 @@ def is_sensitive(text):
     #    mistake a student sharing their own details for a request for private data.
     prompt = build_prompt(hide_own_details(text))
     for consult in range(3):
-        ollama_reply = ollama.generate(model="llama3.2", prompt=prompt, format=SCHEMA, options={"num_predict": 100, "temperature": 0})
+        ollama_reply = ollama.generate(model=MODEL, prompt=prompt, format=SCHEMA, options={"num_predict": 100, "temperature": 0})
         answer = read_json(ollama_reply.response)
         if type(answer.get("sensitive")) == bool and type(answer.get("reason")) == str:
             return {"sensitive": answer["sensitive"], "reason": answer["reason"]}

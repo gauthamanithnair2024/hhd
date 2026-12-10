@@ -29,8 +29,10 @@ import ollama
 # This lets the file work both as "python3 llm/reply.py" and as "from llm.reply import ...".
 if __package__:
     from .utils import read_json
+    from .model import MODEL
 else:
     from utils import read_json
+    from model import MODEL
 
 NO_POLICY_ANSWER = "Please contact the office."
 
@@ -90,7 +92,7 @@ def choose_policy(question, policies):
     """Returns the policy (dict) that answers the question, or None if none fits."""
     prompt = build_choose_prompt(question, policies)
     for _ in range(3):
-        response = ollama.generate(model="llama3.2", prompt=prompt, format="json",
+        response = ollama.generate(model=MODEL, prompt=prompt, format="json",
                                    options={"num_predict": 50, "temperature": 0})
         answer = read_json(response["response"])
         try:
@@ -170,7 +172,7 @@ def draft_policy_answer(question, policies, thread=[]):
 
     messages = build_messages(question, policy, thread)
     for _ in range(3):
-        response = ollama.chat(model="llama3.2", messages=messages, format="json",
+        response = ollama.chat(model=MODEL, messages=messages, format="json",
                                options={"num_predict": 500, "temperature": 0})
         answer = str(read_json(response["message"]["content"]).get("answer", "")).strip()
         # Ask again if the answer is empty or has a number the policy never gives.
