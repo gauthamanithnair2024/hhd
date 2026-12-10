@@ -6,8 +6,8 @@ When a person must reply, the server emails this note to our staff test inbox, a
 gets "a person will help you". Urgency comes from your Sorter's `classify()` (high, normal or low).
 
 Checklist:
-- [ ] Subject starts with "[URGENT] " only when urgency is high
-- [ ] Body has the student's email, the office, a one-sentence summary, the staff_note and the original message
-- [ ] Summary from `ollama.generate()`, falling back to the subject if the LLM fails (never raise an error)
-- [ ] Nothing from `data/private_records.json` or other students' emails
-- [ ] About 20 cases in `team/yiyun/cases.json` (all five offices, unknown, and each urgency)
+- [x] Subject starts with "[URGENT] " only when urgency is high
+- [x] Body has the student's email, the office, a one-sentence summary, the staff_note and the original message
+- [x] Summary from `ollama.generate()`, falling back to the subject if the LLM fails (never raise an error)
+- [x] Nothing from `data/private_records.json` or other students' emails
+- [x] About 20 cases in `team/yiyun/cases.json` (all five offices, unknown, and each urgency)
