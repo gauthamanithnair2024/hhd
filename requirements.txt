@@ -1,1 +1,5 @@
 ollama
+resend
+fastapi
+uvicorn
+python-dotenv

@@ -21,8 +21,10 @@ import re
 # This lets the file work both as "python3 llm/privacy.py" and as "from llm.privacy import ...".
 if __package__:
     from .utils import read_json
+    from .model import MODEL
 else:
     from utils import read_json
+    from model import MODEL
 
 PLACEHOLDERS = {"names": "[NAME]", "student_numbers": "[STUDENT_NUMBER]", "phones": "[PHONE]", "emails": "[EMAIL]"}
 # The LLM sometimes lists these words as names. They are never names, so never hide them.
@@ -104,7 +106,7 @@ def redact(text):
     terms = {}
 
     for consult in range(3):     
-        ollama_reply = ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500, "temperature": 0})
+        ollama_reply = ollama.generate(model=MODEL, prompt=prompt, format="json", options={"num_predict": 500, "temperature": 0})
         terms = read_json(ollama_reply.response)
         good_response = True 
 

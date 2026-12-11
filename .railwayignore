@@ -1,0 +1,6 @@
+# Never upload these to Railway
+.venv/
+.env
+.env.*
+__pycache__/
+team/

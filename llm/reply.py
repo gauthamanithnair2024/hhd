@@ -1,10 +1,12 @@
 """Phase 2 team tool: drafts an answer to a student's question from UW policy text.
 
-Function: draft_policy_answer(question, policies)
+Function: draft_policy_answer(question, policies, thread)
 
 Input:
     question (str): the student's question in English, with personal details hidden.
     policies (list of dict): the policies of the chosen office, each with title, text and url.
+    thread (list of dict, optional): earlier messages in the same email thread, oldest first,
+        each {"role": "user" or "assistant", "content": "..."}. Empty when there is no thread.
     Sample: "How much is an official transcript?",
             [{"title": "Official transcripts", "url": "https://...",
               "text": "An official transcript costs $13 for each copy. ..."}]
@@ -12,6 +14,8 @@ Input:
 Output (dict):
     answer (str): two or three short sentences, using only facts from one policy.
                   The LLM first chooses the policy, then answers from that policy only.
+                  The answer is written with ollama.chat(), so the student's earlier emails in the
+                  thread are part of the conversation.
     policy (dict): the policy the answer is based on, so Fact Checking can check it.
     Sample: {"answer": "An official transcript costs $13 for each copy.", "policy": {...}}
 
@@ -25,8 +29,10 @@ import ollama
 # This lets the file work both as "python3 llm/reply.py" and as "from llm.reply import ...".
 if __package__:
     from .utils import read_json
+    from .model import MODEL
 else:
     from utils import read_json
+    from model import MODEL
 
 NO_POLICY_ANSWER = "Please contact the office."
 
@@ -86,7 +92,7 @@ def choose_policy(question, policies):
     """Returns the policy (dict) that answers the question, or None if none fits."""
     prompt = build_choose_prompt(question, policies)
     for _ in range(3):
-        response = ollama.generate(model="llama3.2", prompt=prompt, format="json",
+        response = ollama.generate(model=MODEL, prompt=prompt, format="json",
                                    options={"num_predict": 50, "temperature": 0})
         answer = read_json(response["response"])
         try:
@@ -133,15 +139,22 @@ Example: {"answer": "<sentence one> <sentence two>"}
 Do not write anything outside the JSON."""
 
 
-def build_prompt(question, policy):
-    prompt = f"""<instruction>{instruction}</instruction>
-<context>{context}</context>
+def build_messages(question, policy, thread):
+    """The chat messages for ollama.chat(): the rules first, then the earlier emails in the
+    thread, then the new question with the policy."""
+    system = f"""<instruction>{instruction}</instruction>
+<context>{context}
+8. Earlier messages in this conversation only tell you what the student already asked.
+   Facts in your answer still come only from the policy below.</context>
 <examples>{examples}</examples>
-<output_format>{output_format}</output_format>
-<query>Policy: {policy["text"]}
+<output_format>{output_format}</output_format>"""
+    messages = [{"role": "system", "content": system}]
+    for message in thread:
+        messages.append({"role": message["role"], "content": message["content"]})
+    messages.append({"role": "user", "content": f"""Policy: {policy["text"]}
 Question: {question}
-Output:</query>"""
-    return prompt
+Output:"""})
+    return messages
 
 
 def numbers_in_policy(answer, policy_text):
@@ -152,16 +165,16 @@ def numbers_in_policy(answer, policy_text):
     return True
 
 
-def draft_policy_answer(question, policies):
+def draft_policy_answer(question, policies, thread=[]):
     policy = choose_policy(question, policies)
     if policy is None:
         return {"answer": NO_POLICY_ANSWER, "policy": None}
 
-    prompt = build_prompt(question, policy)
+    messages = build_messages(question, policy, thread)
     for _ in range(3):
-        response = ollama.generate(model="llama3.2", prompt=prompt, format="json",
-                                   options={"num_predict": 500, "temperature": 0})
-        answer = str(read_json(response["response"]).get("answer", "")).strip()
+        response = ollama.chat(model=MODEL, messages=messages, format="json",
+                               options={"num_predict": 500, "temperature": 0})
+        answer = str(read_json(response["message"]["content"]).get("answer", "")).strip()
         # Ask again if the answer is empty or has a number the policy never gives.
         if answer and numbers_in_policy(answer, policy["text"]):
             return {"answer": answer, "policy": policy}

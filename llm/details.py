@@ -23,8 +23,10 @@ import ollama
 # This lets the file work both as "python3 llm/details.py" and as "from llm.details import ...".
 if __package__:
     from .utils import read_json
+    from .model import MODEL
 else:
     from utils import read_json
+    from model import MODEL
 
 KEYS = ["deadlines", "fees", "required_documents"]
 
@@ -129,7 +131,7 @@ def extract(policy_text):
     tries = 0
     while tries < 3:
         tries += 1
-        output = ollama.generate(model="llama3.2", prompt=prompt, format="json",
+        output = ollama.generate(model=MODEL, prompt=prompt, format="json",
                                  options={"num_predict": 500, "temperature": 0})
         answer = read_json(output.response)
         if not is_usable(answer):
