@@ -217,6 +217,15 @@ def handle_inbound(data):
     if current is None or current["direction"] != "inbound":
         return
 
+    # Only answer emails sent to the help desk address, not to other inboxes (like the staff inbox).
+    if "to" in current:
+        to_addresses = []
+        for address in current["to"]:
+            to_addresses.append(parseaddr(address)[1].lower())
+        if our_address() not in to_addresses:
+            print("Skipped an email that was not sent to the help desk address")
+            return
+
     sender = parseaddr(current["from"])[1].lower()
     subject = current["subject"]
     if is_auto_reply(sender, subject):

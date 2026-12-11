@@ -37,6 +37,13 @@ def load_text(name):
 def read_json(text):
     """Turns the LLM's JSON answer into a dict. Returns {} if the answer was cut off or is not JSON,
     so the tool's while loop simply asks again."""
+    text = text.strip()
+    # Some models put the JSON in a code block: ```json {...} ```. Keep only the part from { to }.
+    if text.startswith("```"):
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end > start:
+            text = text[start:end + 1]
     try:
         answer = json.loads(text)
     except json.JSONDecodeError:

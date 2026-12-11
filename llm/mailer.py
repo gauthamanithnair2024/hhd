@@ -5,7 +5,7 @@ thread, so we can read the whole thread and reply inside it.
 
 Functions:
     get_thread(inbox_id, thread_id)  returns every email in the thread, oldest first:
-                                     [{"id", "from", "subject", "direction", "text"}, ...]
+                                     [{"id", "from", "to", "subject", "direction", "text"}, ...]
                                      direction is "inbound" (from the student) or "outbound" (from us)
     reply_in_thread(inbox_id, thread_id, email_id, text, attachments)
                                      replies to the student inside the thread, returns the Resend id
@@ -67,6 +67,7 @@ def get_thread(inbox_id, thread_id):
     for email in page.get("data", []):
         emails.append({"id": email["id"],
                        "from": email.get("from", ""),
+                       "to": email.get("to") or [],
                        "subject": email.get("subject") or "",
                        "direction": email.get("direction", "inbound"),
                        "text": email_text(email)})
