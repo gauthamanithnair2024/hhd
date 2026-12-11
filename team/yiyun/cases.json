@@ -1,0 +1,497 @@
+[
+  {
+    "record": {
+      "time": "2026-12-01 13:45",
+      "email_id": "maya.ross@example.com",
+      "subject": "Late drop",
+      "body": "Hello, I missed the drop deadline because I was sick. Can you approve a late drop? Maya",
+      "language": "English",
+      "office": "registrar",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review the student's individual request."
+    },
+    "urgency": "high",
+    "subject_starts_with": "[URGENT] ",
+    "priority": "urgent",
+    "body_must_contain": [
+      "maya.ross@example.com",
+      "registrar",
+      "Can you approve a late drop?"
+    ]
+  },
+  {
+    "record": {
+      "time": "2026-12-01 14:00",
+      "email_id": "oliver.smith@example.com",
+      "subject": "Seattle weather",
+      "body": "Hi, will it snow in Seattle tomorrow? Thanks, Oliver",
+      "language": "English",
+      "office": "unknown",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "None of the five offices handles this question."
+    },
+    "urgency": "low",
+    "subject_not_starts_with": "[URGENT]",
+    "priority": "normal",
+    "body_must_contain": [
+      "oliver.smith@example.com",
+      "unknown"
+    ]
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student3@example.com",
+      "subject": "Registration hold",
+      "body": "My registration is blocked and the deadline is today.",
+      "language": "English",
+      "office": "registrar",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "high",
+    "priority": "urgent",
+    "body_must_contain": [
+      "student3@example.com",
+      "registrar",
+      "My registration is blocked and the deadline is today.",
+      "A staff member must review this student's request.",
+      "Urgency: high"
+    ],
+    "subject_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student4@example.com",
+      "subject": "Transcript correction",
+      "body": "Please review the incorrect grade on my transcript.",
+      "language": "English",
+      "office": "registrar",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "normal",
+    "priority": "normal",
+    "body_must_contain": [
+      "student4@example.com",
+      "registrar",
+      "Please review the incorrect grade on my transcript.",
+      "A staff member must review this student's request.",
+      "Urgency: normal"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student5@example.com",
+      "subject": "Future enrollment",
+      "body": "I am planning next year and would like enrollment advice.",
+      "language": "English",
+      "office": "registrar",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "low",
+    "priority": "normal",
+    "body_must_contain": [
+      "student5@example.com",
+      "registrar",
+      "I am planning next year and would like enrollment advice.",
+      "A staff member must review this student's request.",
+      "Urgency: low"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student6@example.com",
+      "subject": "Travel signature",
+      "body": "My flight is tomorrow and I need a travel signature.",
+      "language": "English",
+      "office": "international_student",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "high",
+    "priority": "urgent",
+    "body_must_contain": [
+      "student6@example.com",
+      "international_student",
+      "My flight is tomorrow and I need a travel signature.",
+      "A staff member must review this student's request.",
+      "Urgency: high"
+    ],
+    "subject_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student7@example.com",
+      "subject": "Visa review",
+      "body": "Please review my visa status question.",
+      "language": "English",
+      "office": "international_student",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "normal",
+    "priority": "normal",
+    "body_must_contain": [
+      "student7@example.com",
+      "international_student",
+      "Please review my visa status question.",
+      "A staff member must review this student's request.",
+      "Urgency: normal"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student8@example.com",
+      "subject": "Future study abroad",
+      "body": "I am planning travel next year and need visa guidance.",
+      "language": "English",
+      "office": "international_student",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "low",
+    "priority": "normal",
+    "body_must_contain": [
+      "student8@example.com",
+      "international_student",
+      "I am planning travel next year and need visa guidance.",
+      "A staff member must review this student's request.",
+      "Urgency: low"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student9@example.com",
+      "subject": "Missing aid",
+      "body": "My tuition is due today and my aid has not arrived.",
+      "language": "English",
+      "office": "financial_aid",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "high",
+    "priority": "urgent",
+    "body_must_contain": [
+      "student9@example.com",
+      "financial_aid",
+      "My tuition is due today and my aid has not arrived.",
+      "A staff member must review this student's request.",
+      "Urgency: high"
+    ],
+    "subject_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student10@example.com",
+      "subject": "Aid appeal",
+      "body": "Please review my financial aid appeal.",
+      "language": "English",
+      "office": "financial_aid",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "normal",
+    "priority": "normal",
+    "body_must_contain": [
+      "student10@example.com",
+      "financial_aid",
+      "Please review my financial aid appeal.",
+      "A staff member must review this student's request.",
+      "Urgency: normal"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student11@example.com",
+      "subject": "Future scholarship",
+      "body": "I am researching scholarship options for next year.",
+      "language": "English",
+      "office": "financial_aid",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "low",
+    "priority": "normal",
+    "body_must_contain": [
+      "student11@example.com",
+      "financial_aid",
+      "I am researching scholarship options for next year.",
+      "A staff member must review this student's request.",
+      "Urgency: low"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student12@example.com",
+      "subject": "Locked NetID",
+      "body": "My NetID is locked and an assignment is due in one hour.",
+      "language": "English",
+      "office": "it",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "high",
+    "priority": "urgent",
+    "body_must_contain": [
+      "student12@example.com",
+      "it",
+      "My NetID is locked and an assignment is due in one hour.",
+      "A staff member must review this student's request.",
+      "Urgency: high"
+    ],
+    "subject_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student13@example.com",
+      "subject": "Canvas error",
+      "body": "Canvas shows an error when I open course materials.",
+      "language": "English",
+      "office": "it",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "normal",
+    "priority": "normal",
+    "body_must_contain": [
+      "student13@example.com",
+      "it",
+      "Canvas shows an error when I open course materials.",
+      "A staff member must review this student's request.",
+      "Urgency: normal"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student14@example.com",
+      "subject": "Future device setup",
+      "body": "I am planning a laptop purchase next year and need setup advice.",
+      "language": "English",
+      "office": "it",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "low",
+    "priority": "normal",
+    "body_must_contain": [
+      "student14@example.com",
+      "it",
+      "I am planning a laptop purchase next year and need setup advice.",
+      "A staff member must review this student's request.",
+      "Urgency: low"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student15@example.com",
+      "subject": "Water leak",
+      "body": "Water is flooding my dorm room right now; please help.",
+      "language": "English",
+      "office": "housing",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "high",
+    "priority": "urgent",
+    "body_must_contain": [
+      "student15@example.com",
+      "housing",
+      "Water is flooding my dorm room right now; please help.",
+      "A staff member must review this student's request.",
+      "Urgency: high"
+    ],
+    "subject_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student16@example.com",
+      "subject": "Room change",
+      "body": "Please review my request to change rooms.",
+      "language": "English",
+      "office": "housing",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "normal",
+    "priority": "normal",
+    "body_must_contain": [
+      "student16@example.com",
+      "housing",
+      "Please review my request to change rooms.",
+      "A staff member must review this student's request.",
+      "Urgency: normal"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student17@example.com",
+      "subject": "Future dorm options",
+      "body": "I am researching dorm options for next year.",
+      "language": "English",
+      "office": "housing",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "low",
+    "priority": "normal",
+    "body_must_contain": [
+      "student17@example.com",
+      "housing",
+      "I am researching dorm options for next year.",
+      "A staff member must review this student's request.",
+      "Urgency: low"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student18@example.com",
+      "subject": "Lost passport",
+      "body": "I lost my passport and my flight is today; who can help?",
+      "language": "English",
+      "office": "unknown",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "high",
+    "priority": "urgent",
+    "body_must_contain": [
+      "student18@example.com",
+      "unknown",
+      "I lost my passport and my flight is today; who can help?",
+      "A staff member must review this student's request.",
+      "Urgency: high"
+    ],
+    "subject_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student19@example.com",
+      "subject": "Club question",
+      "body": "Who can review my campus club proposal?",
+      "language": "English",
+      "office": "unknown",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "normal",
+    "priority": "normal",
+    "body_must_contain": [
+      "student19@example.com",
+      "unknown",
+      "Who can review my campus club proposal?",
+      "A staff member must review this student's request.",
+      "Urgency: normal"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  },
+  {
+    "record": {
+      "time": "2026-12-10 10:00",
+      "email_id": "student20@example.com",
+      "subject": "Future parking",
+      "body": "I am researching parking options for next year.",
+      "language": "English",
+      "office": "unknown",
+      "decision": "human",
+      "reply": "",
+      "policy": null,
+      "left_out": [],
+      "staff_note": "A staff member must review this student's request."
+    },
+    "urgency": "low",
+    "priority": "normal",
+    "body_must_contain": [
+      "student20@example.com",
+      "unknown",
+      "I am researching parking options for next year.",
+      "A staff member must review this student's request.",
+      "Urgency: low"
+    ],
+    "subject_not_starts_with": "[URGENT] "
+  }
+]

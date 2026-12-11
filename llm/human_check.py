@@ -11,8 +11,10 @@ import ollama
 
 if __package__:
     from .utils import read_json
+    from .model import MODEL
 else:
     from utils import read_json
+    from model import MODEL
 
 
 OFFICE_NAMES = {
@@ -125,7 +127,7 @@ def needs_human(question, office):
     prompt = build_prompt(question, office)
     for attempt in range(3):
         output = ollama.generate(
-            model="llama3.2",
+            model=MODEL,
             prompt=prompt,
             format="json",
             options={"num_predict": 200, "temperature": 0},

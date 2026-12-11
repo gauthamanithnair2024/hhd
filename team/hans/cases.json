@@ -1,0 +1,146 @@
+[
+  {
+    "policy_id": "winter_aid",
+    "today": "2026-12-08",
+    "expected_dates": ["2026-12-31", "2027-01-22", "2027-01-25"],
+    "expected_days_left": [23, 45, 48],
+    "note": "All three dates are still upcoming."
+  },
+  {
+    "policy_id": "winter_aid",
+    "today": "2027-01-23",
+    "expected_dates": ["2027-01-25"],
+    "expected_days_left": [2],
+    "note": "Dates before today are left out."
+  },
+  {
+    "policy_id": "winter_aid",
+    "today": "2026-12-31",
+    "expected_dates": ["2026-12-31", "2027-01-22", "2027-01-25"],
+    "expected_days_left": [0, 22, 25],
+    "note": "A date that is today is kept, with 0 days left."
+  },
+  {
+    "policy_id": "winter_aid",
+    "today": "2027-01-01",
+    "expected_dates": ["2027-01-22", "2027-01-25"],
+    "expected_days_left": [21, 24],
+    "note": "The first day of the new year: December 31 has passed."
+  },
+  {
+    "policy_id": "winter_aid",
+    "today": "2027-01-26",
+    "expected_dates": [],
+    "note": "Every date has passed, so the list is empty."
+  },
+  {
+    "policy_id": "winter_drops",
+    "today": "2026-12-09",
+    "expected_dates": ["2027-01-10", "2027-01-19", "2027-03-12"],
+    "expected_days_left": [32, 41, 93],
+    "note": "The range January 19 to March 12 gives two deadlines; days are counted across the new year."
+  },
+  {
+    "policy_id": "winter_drops",
+    "today": "2027-01-10",
+    "expected_dates": ["2027-01-10", "2027-01-19", "2027-03-12"],
+    "expected_days_left": [0, 9, 61],
+    "note": "The last day to drop without a fee is today."
+  },
+  {
+    "policy_id": "winter_drops",
+    "today": "2027-01-11",
+    "expected_dates": ["2027-01-19", "2027-03-12"],
+    "note": "The fee-free drop date has passed; both ends of the range are left."
+  },
+  {
+    "policy_id": "winter_drops",
+    "today": "2027-02-15",
+    "expected_dates": ["2027-03-12"],
+    "expected_days_left": [25],
+    "note": "Inside the Late Course Drop Period: only the end of the range is left."
+  },
+  {
+    "policy_id": "winter_drops",
+    "today": "2027-03-12",
+    "expected_dates": ["2027-03-12"],
+    "expected_days_left": [0],
+    "note": "The last day of the range is today."
+  },
+  {
+    "policy_id": "winter_drops",
+    "today": "2027-03-13",
+    "expected_dates": [],
+    "note": "The quarter's drop dates have all passed."
+  },
+  {
+    "policy_id": "fafsa",
+    "today": "2026-09-01",
+    "expected_dates": ["2026-10-01", "2027-02-01"],
+    "expected_days_left": [30, 153],
+    "note": "Before the FAFSA opens: both dates are upcoming."
+  },
+  {
+    "policy_id": "fafsa",
+    "today": "2026-10-02",
+    "expected_dates": ["2027-02-01"],
+    "expected_days_left": [122],
+    "note": "The FAFSA is open; only the priority filing date is left."
+  },
+  {
+    "policy_id": "fafsa",
+    "today": "2027-02-02",
+    "expected_dates": [],
+    "note": "The priority filing date has passed."
+  },
+  {
+    "policy_id": "winter_cancellation",
+    "today": "2026-10-15",
+    "expected_dates": ["2026-11-01", "2026-11-15", "2026-11-16", "2026-11-30", "2026-12-01", "2027-01-02"],
+    "note": "Three ranges give six deadlines."
+  },
+  {
+    "policy_id": "winter_cancellation",
+    "today": "2026-11-10",
+    "expected_dates": ["2026-11-15", "2026-11-16", "2026-11-30", "2026-12-01", "2027-01-02"],
+    "expected_days_left": [5, 6, 20, 21, 53],
+    "note": "Inside the first range: its start date has passed."
+  },
+  {
+    "policy_id": "winter_cancellation",
+    "today": "2026-11-16",
+    "expected_dates": ["2026-11-16", "2026-11-30", "2026-12-01", "2027-01-02"],
+    "note": "The first day of the second range is today."
+  },
+  {
+    "policy_id": "winter_cancellation",
+    "today": "2026-12-09",
+    "expected_dates": ["2027-01-02"],
+    "expected_days_left": [24],
+    "note": "Inside the last range: only its end, in the new year, is left."
+  },
+  {
+    "policy_id": "winter_cancellation",
+    "today": "2027-01-03",
+    "expected_dates": [],
+    "note": "Every cancellation date has passed."
+  },
+  {
+    "policy_id": "transcripts",
+    "today": "2026-12-08",
+    "expected_dates": [],
+    "note": "This policy has no dates."
+  },
+  {
+    "policy_id": "duo_bypass",
+    "today": "2026-12-08",
+    "expected_dates": [],
+    "note": "A phone number like (206) 221-5000 is not a date."
+  },
+  {
+    "policy_id": "housing_prepayment",
+    "today": "2026-12-08",
+    "expected_dates": [],
+    "note": "\"Autumn quarter\" is not a date."
+  }
+]

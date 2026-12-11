@@ -25,8 +25,10 @@ import ollama
 # This lets the file work both as "python3 llm/fact_check.py" and as "from llm.fact_check import ...".
 if __package__:
     from .utils import split_sentences, read_json
+    from .model import MODEL
 else:
     from utils import split_sentences, read_json
+    from model import MODEL
 
 STATUSES = ["supported", "unsupported"]
 
@@ -174,7 +176,7 @@ def check_sentence(sentence, policy_text):
     prompt = build_prompt(sentence, policy_text)
     tries = 0
     while tries < 3:
-        output = ollama.generate(model="llama3.2", prompt=prompt, format="json",
+        output = ollama.generate(model=MODEL, prompt=prompt, format="json",
                                  options={"num_predict": 500, "temperature": 0})
         answer = read_json(output.response)
         status = str(answer.get("status", "")).lower().strip()

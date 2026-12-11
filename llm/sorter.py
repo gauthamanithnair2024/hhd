@@ -21,8 +21,10 @@ import ollama
 # This lets the file work both as "python3 llm/sorter.py" and as "from llm.sorter import ...".
 if __package__:
     from .utils import read_json
+    from .model import MODEL
 else:
     from utils import read_json
+    from model import MODEL
 
 OFFICES = ["registrar", "international_student", "financial_aid", "it", "housing", "unknown"]
 URGENCIES = ["high", "normal", "low"]
@@ -127,7 +129,7 @@ def classify(message):
     while attempts < 3:
         attempts += 1
         output = ollama.generate(
-            model="llama3.2",
+            model=MODEL,
             prompt=prompt,
             format="json",
             options={"num_predict": 500, "temperature": 0},
