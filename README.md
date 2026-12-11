@@ -6,10 +6,9 @@ the question, answers **only from that office's official policy**, checks every 
 and replies in the student's language. When a person must decide, it tells the student that the office
 will help and sends the case to staff. It never gives out private data.
 
-<!-- TODO: replace VIDEO_ID (two places) with the YouTube video id after uploading the demo. -->
-[![Watch the 5-minute demo](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Watch the demo video](docs/demo-thumbnail.jpg)](https://www.youtube.com/watch?v=AtlwMM_bN_o)
 
-*Click the picture to watch the 5-minute demo.*
+*Click the picture to watch the 4-minute demo on YouTube.*
 
 ## Try it now
 
