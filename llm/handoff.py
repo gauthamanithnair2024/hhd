@@ -40,10 +40,10 @@ except ImportError:
 
 if __package__:
     from .model import MODEL
-    from .utils import split_sentences
+    from .utils import read_json, split_sentences
 else:
     from model import MODEL
-    from utils import split_sentences
+    from utils import read_json, split_sentences
 
 
 def _text(record, key, default=""):
@@ -76,7 +76,7 @@ def _summary(subject, body):
             options={"temperature": 0, "num_predict": 200},
         )
         raw = result.get("response") if isinstance(result, dict) else result.response
-        summary = json.loads(raw).get("summary")
+        summary = read_json(raw or "").get("summary")
         if not isinstance(summary, str) or not summary.strip():
             return fallback
         summary = _line(summary)
