@@ -21,7 +21,7 @@ Safety:
     - Every webhook must have a valid Resend signature (RESEND_WEBHOOK_SECRET).
     - Ignore our own emails and auto-replies, so the bot never answers itself.
     - Skip an email we already handled (same Resend email id).
-    - At most MAX_EMAILS_PER_HOUR emails from one address get a reply.
+    - At most MAX_EMAILS_PER_HOUR emails from one address get a reply (default 10, 0 = no limit).
     - No endpoint ever returns data/history.json or data/private_records.json.
 """
 import json
@@ -48,7 +48,8 @@ from llm.language import from_english
 from llm.mailer import find_thread_id, get_thread, reply_in_thread, send_email, test_mode
 from llm.utils import load_data
 
-MAX_EMAILS_PER_HOUR = 10
+# Set MAX_EMAILS_PER_HOUR=0 in the environment to turn the limit off (for demos and testing).
+MAX_EMAILS_PER_HOUR = int(os.environ.get("MAX_EMAILS_PER_HOUR", "") or 10)
 THREAD_MESSAGES = 6   # how many earlier emails of the thread go into ollama.chat()
 
 AUTO_REPLY_SUBJECTS = ["auto:", "automatic reply", "auto-reply", "autoreply", "out of office",
@@ -125,6 +126,8 @@ def already_handled(history, email_id):
 
 def too_many_emails(history, sender):
     # True if this address already sent MAX_EMAILS_PER_HOUR emails in the last hour.
+    if MAX_EMAILS_PER_HOUR == 0:
+        return False
     one_hour_ago = (datetime.now() - timedelta(hours=1)).strftime("%Y-%m-%d %H:%M")
     count = 0
     for record in history:
