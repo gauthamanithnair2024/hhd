@@ -177,7 +177,7 @@ students' emails.
   The Guard compares the email with the names in `private_records.json` in code, to notice emails that ask about them.
 - Personal details are hidden before the question reaches the Sorter, Reply and Fact Checking steps.
 - The server checks Resend's signature on every webhook, answers each email once, ignores its own emails
-  and auto-replies, and answers at most 10 emails an hour from one address.
+  and auto-replies, and answers at most 10 emails an hour from one address (set `MAX_EMAILS_PER_HOUR=0` to turn this off for testing).
 - Handoff emails go only to `STAFF_INBOX`. API keys live in `.env` or the server's settings, never in the code.
 - If any step fails, the email is saved as `human` so a person replies, and the next email still runs.
 
