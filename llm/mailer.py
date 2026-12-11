@@ -7,6 +7,8 @@ Functions:
     get_thread(inbox_id, thread_id)  returns every email in the thread, oldest first:
                                      [{"id", "from", "to", "subject", "direction", "text"}, ...]
                                      direction is "inbound" (from the student) or "outbound" (from us)
+    find_thread_id(inbox_id, email_id)
+                                     the id of the thread that holds this email, or None
     reply_in_thread(inbox_id, thread_id, email_id, text, attachments)
                                      replies to the student inside the thread, returns the Resend id
     send_email(to, subject, text, attachments)
@@ -72,6 +74,18 @@ def get_thread(inbox_id, thread_id):
                        "direction": email.get("direction", "inbound"),
                        "text": email_text(email)})
     return emails
+
+
+def find_thread_id(inbox_id, email_id):
+    # The "email.received" webhook does not say which thread the email is in,
+    # so look through the newest threads of the inbox for this email.
+    use_key()
+    threads = resend.Inboxes.Threads.list(inbox_id).get("data", [])
+    for thread in threads[:10]:
+        for email in get_thread(inbox_id, thread["id"]):
+            if email["id"] == email_id:
+                return thread["id"]
+    return None
 
 
 def reply_in_thread(inbox_id, thread_id, email_id, text, attachments):
