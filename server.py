@@ -12,7 +12,7 @@ How it works:
        reply, fact check.
     5. It replies inside the thread, in the student's language, with a deadlines.ics file when the
        policy has upcoming deadlines. For "human" emails it also sends a handoff note to STAFF_INBOX.
-    6. Every email is added to data/history.json, like main.py.
+    6. Every email is added to the history (data/history.json, or HISTORY_FILE on the online server).
 
 Settings (in .env, never in the repo): see .env.example.
 
@@ -23,6 +23,7 @@ Safety:
     - At most MAX_EMAILS_PER_HOUR emails from one address get a reply.
     - No endpoint ever returns data/history.json or data/private_records.json.
 """
+import json
 import os
 import re
 import threading
@@ -42,7 +43,7 @@ from llm.deadlines import make_ics, upcoming_deadlines
 from llm.handoff import make_handoff
 from llm.language import from_english
 from llm.mailer import get_thread, reply_in_thread, send_email, test_mode
-from llm.utils import load_data, save_data
+from llm.utils import load_data
 
 MAX_EMAILS_PER_HOUR = 10
 THREAD_MESSAGES = 6   # how many earlier emails of the thread go into ollama.chat()
@@ -87,11 +88,29 @@ def strip_quoted(text):
     return "\n".join(lines).strip()
 
 
+def history_file():
+    # Where the history is saved. On the online server, HISTORY_FILE points to a storage volume,
+    # so the history is kept when the server restarts. Locally it is data/history.json, like main.py.
+    path = os.environ.get("HISTORY_FILE", "")
+    if path == "":
+        path = "data/history.json"
+    return path
+
+
 def load_history():
     try:
-        return load_data("history.json")
+        with open(history_file(), encoding="utf-8") as file:
+            return json.load(file)
     except FileNotFoundError:
         return []
+
+
+def save_history(history):
+    folder = os.path.dirname(history_file())
+    if folder != "":
+        os.makedirs(folder, exist_ok=True)
+    with open(history_file(), "w", encoding="utf-8") as file:
+        file.write(json.dumps(history, indent=2, ensure_ascii=False) + "\n")
 
 
 def already_handled(history, email_id):
@@ -241,7 +260,7 @@ def handle_inbound(data):
                 send_email(staff_inbox, note["subject"], note["body"], [])
 
         history.append(record)
-        save_data("history.json", history)
+        save_history(history)
         print("  -> " + record["decision"] + " (" + record["office"] + ")")
 
 
