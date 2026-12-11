@@ -4,7 +4,8 @@ Run from the project folder:
     uvicorn server:app --port 8000
 
 How it works:
-    1. A student emails our Resend inbox. Resend calls POST /webhooks/inbound ("inbox.email.received").
+    1. A student emails our Resend inbox. Resend calls POST /webhooks/inbound
+       ("inbox.email.received", or "email.received": both work).
     2. The server checks the webhook signature, answers 200 right away, and handles the email
        in the background (Resend would retry, and the student would get two replies, if we waited).
     3. It reads the whole thread from Resend. Earlier emails become the chat history for ollama.chat().
@@ -27,6 +28,8 @@ import json
 import os
 import re
 import threading
+import time
+import traceback
 from datetime import date, datetime, timedelta
 from email.utils import parseaddr
 
@@ -42,7 +45,7 @@ from helpdesk import clean_email, error_record, handle_email
 from llm.deadlines import make_ics, upcoming_deadlines
 from llm.handoff import make_handoff
 from llm.language import from_english
-from llm.mailer import get_thread, reply_in_thread, send_email, test_mode
+from llm.mailer import find_thread_id, get_thread, reply_in_thread, send_email, test_mode
 from llm.utils import load_data
 
 MAX_EMAILS_PER_HOUR = 10
@@ -197,14 +200,33 @@ def handoff_email(record):
 # ---------- The work for one email (runs in the background) ----------
 
 def handle_inbound(data):
+    # Runs in the background. If anything goes wrong, print the error so it shows in the server logs.
+    try:
+        answer_email(data)
+    except Exception:
+        print("!! Could not handle email " + str(data.get("email_id")) + ":\n" + traceback.format_exc())
+
+
+def answer_email(data):
     inbox_id = data["inbox_id"]
-    thread_id = data["thread_id"]
+    thread_id = data.get("thread_id")
     email_id = data["email_id"]
+    print("New email " + email_id + " in " + inbox_id)
 
     # Read the whole thread. In test mode the webhook carries a fake thread instead.
     if test_mode() and "test_thread" in data:
         thread = data["test_thread"]
     else:
+        # "email.received" does not give the thread, so find it (Resend may need a moment to file it).
+        tries = 0
+        while thread_id is None and tries < 5:
+            thread_id = find_thread_id(inbox_id, email_id)
+            if thread_id is None:
+                time.sleep(3)
+            tries = tries + 1
+        if thread_id is None:
+            print("Could not find the thread of email " + email_id)
+            return
         thread = get_thread(inbox_id, thread_id)
 
     current = None
@@ -295,6 +317,15 @@ async def inbound(request: Request, background_tasks: BackgroundTasks):
     except ValueError:
         raise HTTPException(status_code=401, detail="bad signature")
 
+    data = event.get("data", {})
     if event.get("type") == "inbox.email.received":
-        background_tasks.add_task(handle_inbound, event["data"])
+        background_tasks.add_task(handle_inbound, data)
+    elif event.get("type") == "email.received":
+        # The same email, sent by Resend's receiving webhook. Our inbox is the address it was sent to.
+        addresses = data.get("received_for") or data.get("to") or []
+        if len(addresses) > 0:
+            inbox = parseaddr(addresses[0])[1].lower()
+            background_tasks.add_task(handle_inbound, {"inbox_id": inbox, "email_id": data["email_id"]})
+    else:
+        print("Ignored a webhook of type " + str(event.get("type")))
     return {"ok": True}
